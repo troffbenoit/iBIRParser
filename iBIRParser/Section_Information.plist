@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BIR Section Info</key>
+	<string>Test</string>
+	<key>Sections</key>
+	<array>
+		<string>**                          Log for Rack #1                            **</string>
+		<string>Version Info</string>
+		<string>Board Configuration</string>
+		<string>Recon POST passed.</string>
+		<string>Mode History</string>
+		<string>Errors Found</string>
+		<string>Warnings Found</string>
+		<string>BIR LOG FILE</string>
+		<string>RTM Section</string>
+		<string>Versions and Current Time on RTM</string>
+		<string>Bootup Printfs and Last Printfs Logged on the RTM</string>
+		<string>Logs of messages sent and received on the RTM</string>
+		<string>ReconTask Information on RTM</string>
+		<string>PreTask Information on RTM</string>
+		<string>MemTask Information on RTM</string>
+		<string>Files Loaded into Node Memory</string>
+		<string>RTM Vxworks System Information</string>
+		<string>Drive Information</string>
+		<string>STAR Section</string>
+		<string>Node Log and Printfs sorted in time order</string>
+		<string>**                          Log for Rack #2                            **</string>
+		<string>END OF FILE</string>
+	</array>
+</dict>
+</plist>

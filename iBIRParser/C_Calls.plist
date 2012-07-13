@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<string>ISPStartup.c</string>
+	<string>ISPHost.c</string>
+	<string>ISPCmds.c</string>
+	<string>MsgUtil.c</string>
+	<string>DFH.c</string>
+	<string>FCHostFiles.c</string>
+	<string>ProcDownload.c</string>
+	<string>Prepare.cpp</string>
+	<string>MARSFILE.c</string>
+	<string>flash_utility.c</string>
+	<string>glink.cpp</string>
+	<string>StarInterface2.</string>
+	<string>ISPStartup.c</string>
+	<string>star_pci_utils.</string>
+	<string>ISPDc.c</string>
+	<string>ISP_JBOD.cpp</string>
+	<string>RECTASK.c</string>
+	<string>RECRDTSK.c</string>
+	<string>MomTask.c</string>
+	<string>DiskProbe.cpp</string>
+	<string>GIFtask.c</string>
+	<string>GIFCmds.c</string>
+	<string>PRETASK.c</string>
+	<string>hwt_mode.c</string>
+	<string>Prepare.cpp</string>
+	<string>SV_Mode.c</string>
+	<string>MASUtil.c</string>
+	<string>PreConfig.c</string>
+	<string>RddUnit.cpp</string>
+	<string>tRDDU1</string>
+	<string>tRDDU2</string>
+	<string>tRDDU3</string>
+	<string>tRDDU4</string>
+	<string>GantryStatus</string>
+	<string>errors</string>
+	<string>Errors</string>
+	<string>error</string>
+	<string>Error</string>
+	<string>Slot</string>
+	<string>slot</string>
+	<string>err</string>
+	<string>SCSI_ERR.c</string>
+	<string>Queue.cpp</string>
+</array>
+</plist>

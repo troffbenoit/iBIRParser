@@ -1,0 +1,634 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		90340DEA157F71830003C4AA /* GCIFA-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 90340DE9157F71830003C4AA /* GCIFA-1.png */; };
+		905D0355157BA72E001AE98F /* RTM_Template.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0354157BA72E001AE98F /* RTM_Template.png */; };
+		905D0358157BA913001AE98F /* rtm.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0357157BA913001AE98F /* rtm.png */; };
+		905D0360157BAF61001AE98F /* blank.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D035F157BAF61001AE98F /* blank.png */; };
+		905D0362157BB1A3001AE98F /* MHR-DP.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0361157BB1A3001AE98F /* MHR-DP.png */; };
+		905D0364157BB25D001AE98F /* MHR-BP.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0363157BB25D001AE98F /* MHR-BP.png */; };
+		905D0368157BB4CF001AE98F /* MHR2FC_2.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0367157BB4CF001AE98F /* MHR2FC_2.png */; };
+		905D036A157BB7B8001AE98F /* RDD.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0369157BB7B8001AE98F /* RDD.png */; };
+		9065B50815A7103F0087AEDC /* ReadMe.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 9065B50715A7103F0087AEDC /* ReadMe.pdf */; };
+		9082C381157E22E600F2E8B0 /* IDD_1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9082C380157E22E600F2E8B0 /* IDD_1.png */; };
+		9082C383157E246600F2E8B0 /* IDD.png in Resources */ = {isa = PBXBuildFile; fileRef = 9082C382157E246500F2E8B0 /* IDD.png */; };
+		9082C385157E24F000F2E8B0 /* IDD_2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9082C384157E24F000F2E8B0 /* IDD_2.png */; };
+		9086FEF214C9A5AC00D04AE1 /* OpenPlist.m in Sources */ = {isa = PBXBuildFile; fileRef = 9086FEF114C9A5AC00D04AE1 /* OpenPlist.m */; };
+		90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB215AD932100140C01 /* iBIRParse_Icon.png */; };
+		90894FB515AD933700140C01 /* iBIRParse_Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB415AD933700140C01 /* iBIRParse_Icon.png */; };
+		90894FB715AD93B000140C01 /* Icon.ico in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB615AD93B000140C01 /* Icon.ico */; };
+		90894FB915AD948100140C01 /* Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB815AD948100140C01 /* Icon.icns */; };
+		90900E8A14DF3F0E009E4230 /* C_Calls.plist in Resources */ = {isa = PBXBuildFile; fileRef = 90900E8914DF3F0E009E4230 /* C_Calls.plist */; };
+		90983C7014C5A23700F51A10 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C6F14C5A23700F51A10 /* Cocoa.framework */; };
+		90983C7A14C5A23700F51A10 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 90983C7814C5A23700F51A10 /* InfoPlist.strings */; };
+		90983C7C14C5A23700F51A10 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 90983C7B14C5A23700F51A10 /* main.m */; };
+		90983C8014C5A23700F51A10 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 90983C7E14C5A23700F51A10 /* Credits.rtf */; };
+		90983C8314C5A23700F51A10 /* Document.m in Sources */ = {isa = PBXBuildFile; fileRef = 90983C8214C5A23700F51A10 /* Document.m */; };
+		90983C8614C5A23700F51A10 /* Document.xib in Resources */ = {isa = PBXBuildFile; fileRef = 90983C8414C5A23700F51A10 /* Document.xib */; };
+		90983C8914C5A23700F51A10 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 90983C8714C5A23700F51A10 /* MainMenu.xib */; };
+		90983C9114C5A23700F51A10 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C9014C5A23700F51A10 /* SenTestingKit.framework */; };
+		90983C9214C5A23700F51A10 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C6F14C5A23700F51A10 /* Cocoa.framework */; };
+		90983C9A14C5A23800F51A10 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 90983C9814C5A23800F51A10 /* InfoPlist.strings */; };
+		90983C9D14C5A23800F51A10 /* iBIRParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 90983C9C14C5A23800F51A10 /* iBIRParserTests.m */; };
+		90ABF786158BADE60009620E /* Internal.png in Resources */ = {isa = PBXBuildFile; fileRef = 90ABF785158BADE60009620E /* Internal.png */; };
+		90ADF6B61577A9D900B8168E /* amber.png in Resources */ = {isa = PBXBuildFile; fileRef = 90ADF6B51577A9D900B8168E /* amber.png */; };
+		90B2A7D414CB11E6007168AB /* ProcessBIRFile.m in Sources */ = {isa = PBXBuildFile; fileRef = 90B2A7D314CB11E6007168AB /* ProcessBIRFile.m */; };
+		90CC82B914D5BBEE00CF87A2 /* LED_Red_On.png in Resources */ = {isa = PBXBuildFile; fileRef = 90CC82B814D5BBEE00CF87A2 /* LED_Red_On.png */; };
+		90CC82BC14D5BD1400CF87A2 /* LED_Green_On.png in Resources */ = {isa = PBXBuildFile; fileRef = 90CC82BB14D5BD1400CF87A2 /* LED_Green_On.png */; };
+		90D288CB15A9FE2E000CD456 /* ChangeLog in Resources */ = {isa = PBXBuildFile; fileRef = 90D288CA15A9FE2E000CD456 /* ChangeLog */; };
+		90D612F715585A220048B1AD /* ReconSummaryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 90D612F615585A220048B1AD /* ReconSummaryViewController.m */; };
+		90D612FE15586B3E0048B1AD /* Internal.icns in Resources */ = {isa = PBXBuildFile; fileRef = 90D612FD15586B3E0048B1AD /* Internal.icns */; };
+		90D6130015586D610048B1AD /* RDDSummaryWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 90D612FF15586D610048B1AD /* RDDSummaryWindow.xib */; };
+		90D6130215586E080048B1AD /* arrowsh.png in Resources */ = {isa = PBXBuildFile; fileRef = 90D6130115586E070048B1AD /* arrowsh.png */; };
+		90D6130415586E120048B1AD /* arrows.png in Resources */ = {isa = PBXBuildFile; fileRef = 90D6130315586E120048B1AD /* arrows.png */; };
+		90E2C6AB14C64B4A001BB910 /* TextViewDisplayControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 90E2C6AA14C64B4A001BB910 /* TextViewDisplayControl.m */; };
+		90E2C6B214C65D54001BB910 /* Section_Information.plist in Resources */ = {isa = PBXBuildFile; fileRef = 90E2C6B114C65D54001BB910 /* Section_Information.plist */; };
+		90E3313C15A9C03B00CEC82E /* RDDdiag.m in Sources */ = {isa = PBXBuildFile; fileRef = 90E3313B15A9C03B00CEC82E /* RDDdiag.m */; };
+		90EEEE3E157C052B000C8D7B /* MHR2FC.png in Resources */ = {isa = PBXBuildFile; fileRef = 90EEEE3D157C052B000C8D7B /* MHR2FC.png */; };
+		90EEEE41157C05DD000C8D7B /* MHRFC2_No_Copper.png in Resources */ = {isa = PBXBuildFile; fileRef = 90EEEE40157C05DD000C8D7B /* MHRFC2_No_Copper.png */; };
+		90EEEE43157C068A000C8D7B /* MHRFC2_no_fiber.png in Resources */ = {isa = PBXBuildFile; fileRef = 90EEEE42157C068A000C8D7B /* MHRFC2_no_fiber.png */; };
+		90F15ADD157E892E009C70BC /* IDD_3.png in Resources */ = {isa = PBXBuildFile; fileRef = 90F15ADC157E892E009C70BC /* IDD_3.png */; };
+		90F15AE0157E8B85009C70BC /* IDD_4.png in Resources */ = {isa = PBXBuildFile; fileRef = 90F15ADF157E8B85009C70BC /* IDD_4.png */; };
+		90F15AE2157E8F77009C70BC /* RDD_bottom.png in Resources */ = {isa = PBXBuildFile; fileRef = 90F15AE1157E8F77009C70BC /* RDD_bottom.png */; };
+		90FD2584158CC53B0094CC40 /* LED_Clear.png in Resources */ = {isa = PBXBuildFile; fileRef = 90FD2583158CC53B0094CC40 /* LED_Clear.png */; };
+		90FD2587158CC5490094CC40 /* LEDYellow.png in Resources */ = {isa = PBXBuildFile; fileRef = 90FD2586158CC5490094CC40 /* LEDYellow.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		90983C9314C5A23700F51A10 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 90983C6214C5A23700F51A10 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90983C6A14C5A23700F51A10;
+			remoteInfo = iBIRParser;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		90340DE9157F71830003C4AA /* GCIFA-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "GCIFA-1.png"; path = "../GCIFA-1.png"; sourceTree = "<group>"; };
+		905D0354157BA72E001AE98F /* RTM_Template.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RTM_Template.png; sourceTree = "<group>"; };
+		905D0357157BA913001AE98F /* rtm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = rtm.png; path = ../rtm.png; sourceTree = "<group>"; };
+		905D035F157BAF61001AE98F /* blank.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = blank.png; path = ../blank.png; sourceTree = "<group>"; };
+		905D0361157BB1A3001AE98F /* MHR-DP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MHR-DP.png"; path = "../MHR-DP.png"; sourceTree = "<group>"; };
+		905D0363157BB25D001AE98F /* MHR-BP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "MHR-BP.png"; path = "../MHR-BP.png"; sourceTree = "<group>"; };
+		905D0367157BB4CF001AE98F /* MHR2FC_2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MHR2FC_2.png; path = ../MHR2FC_2.png; sourceTree = "<group>"; };
+		905D0369157BB7B8001AE98F /* RDD.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = RDD.png; path = ../RDD.png; sourceTree = "<group>"; };
+		9065B50715A7103F0087AEDC /* ReadMe.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = ReadMe.pdf; sourceTree = "<group>"; };
+		9082C380157E22E600F2E8B0 /* IDD_1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = IDD_1.png; path = ../IDD_1.png; sourceTree = "<group>"; };
+		9082C382157E246500F2E8B0 /* IDD.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = IDD.png; path = ../IDD.png; sourceTree = "<group>"; };
+		9082C384157E24F000F2E8B0 /* IDD_2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = IDD_2.png; path = ../IDD_2.png; sourceTree = "<group>"; };
+		9086FEF014C9A5AC00D04AE1 /* OpenPlist.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OpenPlist.h; sourceTree = "<group>"; };
+		9086FEF114C9A5AC00D04AE1 /* OpenPlist.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OpenPlist.m; sourceTree = "<group>"; };
+		90894FB215AD932100140C01 /* iBIRParse_Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = iBIRParse_Icon.png; sourceTree = "<group>"; };
+		90894FB415AD933700140C01 /* iBIRParse_Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iBIRParse_Icon.png; path = ../iBIRParse_Icon.png; sourceTree = "<group>"; };
+		90894FB615AD93B000140C01 /* Icon.ico */ = {isa = PBXFileReference; lastKnownFileType = image.ico; name = Icon.ico; path = ../Icon.ico; sourceTree = "<group>"; };
+		90894FB815AD948100140C01 /* Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Icon.icns; sourceTree = SOURCE_ROOT; };
+		90900E8914DF3F0E009E4230 /* C_Calls.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = C_Calls.plist; sourceTree = "<group>"; };
+		90983C6B14C5A23700F51A10 /* iBIRParser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iBIRParser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		90983C6F14C5A23700F51A10 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		90983C7214C5A23700F51A10 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		90983C7314C5A23700F51A10 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		90983C7414C5A23700F51A10 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		90983C7714C5A23700F51A10 /* iBIRParser-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "iBIRParser-Info.plist"; sourceTree = "<group>"; };
+		90983C7914C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		90983C7B14C5A23700F51A10 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		90983C7D14C5A23700F51A10 /* iBIRParser-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "iBIRParser-Prefix.pch"; sourceTree = "<group>"; };
+		90983C7F14C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = en.lproj/Credits.rtf; sourceTree = "<group>"; };
+		90983C8114C5A23700F51A10 /* Document.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Document.h; sourceTree = "<group>"; };
+		90983C8214C5A23700F51A10 /* Document.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Document.m; sourceTree = "<group>"; };
+		90983C8514C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/Document.xib; sourceTree = "<group>"; };
+		90983C8814C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iBIRParserTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
+		90983C9014C5A23700F51A10 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		90983C9714C5A23800F51A10 /* iBIRParserTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "iBIRParserTests-Info.plist"; sourceTree = "<group>"; };
+		90983C9914C5A23800F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		90983C9B14C5A23800F51A10 /* iBIRParserTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = iBIRParserTests.h; sourceTree = "<group>"; };
+		90983C9C14C5A23800F51A10 /* iBIRParserTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = iBIRParserTests.m; sourceTree = "<group>"; };
+		90ABF785158BADE60009620E /* Internal.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Internal.png; sourceTree = "<group>"; };
+		90ADF6B51577A9D900B8168E /* amber.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = amber.png; sourceTree = "<group>"; };
+		90B2A7D214CB11E6007168AB /* ProcessBIRFile.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProcessBIRFile.h; sourceTree = "<group>"; };
+		90B2A7D314CB11E6007168AB /* ProcessBIRFile.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProcessBIRFile.m; sourceTree = "<group>"; };
+		90CC82B814D5BBEE00CF87A2 /* LED_Red_On.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LED_Red_On.png; sourceTree = "<group>"; };
+		90CC82BB14D5BD1400CF87A2 /* LED_Green_On.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LED_Green_On.png; sourceTree = "<group>"; };
+		90D288CA15A9FE2E000CD456 /* ChangeLog */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = ChangeLog; sourceTree = "<group>"; };
+		90D612F515585A220048B1AD /* ReconSummaryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReconSummaryViewController.h; sourceTree = "<group>"; };
+		90D612F615585A220048B1AD /* ReconSummaryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReconSummaryViewController.m; sourceTree = "<group>"; };
+		90D612FD15586B3E0048B1AD /* Internal.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Internal.icns; sourceTree = "<group>"; };
+		90D612FF15586D610048B1AD /* RDDSummaryWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RDDSummaryWindow.xib; sourceTree = "<group>"; };
+		90D6130115586E070048B1AD /* arrowsh.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrowsh.png; sourceTree = "<group>"; };
+		90D6130315586E120048B1AD /* arrows.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrows.png; sourceTree = "<group>"; };
+		90E2C6A914C64B4A001BB910 /* TextViewDisplayControl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextViewDisplayControl.h; sourceTree = "<group>"; };
+		90E2C6AA14C64B4A001BB910 /* TextViewDisplayControl.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextViewDisplayControl.m; sourceTree = "<group>"; };
+		90E2C6B114C65D54001BB910 /* Section_Information.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Section_Information.plist; sourceTree = "<group>"; };
+		90E3313A15A9C03B00CEC82E /* RDDdiag.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RDDdiag.h; sourceTree = "<group>"; };
+		90E3313B15A9C03B00CEC82E /* RDDdiag.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RDDdiag.m; sourceTree = "<group>"; };
+		90EEEE3D157C052B000C8D7B /* MHR2FC.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MHR2FC.png; path = ../MHR2FC.png; sourceTree = "<group>"; };
+		90EEEE40157C05DD000C8D7B /* MHRFC2_No_Copper.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MHRFC2_No_Copper.png; path = ../MHRFC2_No_Copper.png; sourceTree = "<group>"; };
+		90EEEE42157C068A000C8D7B /* MHRFC2_no_fiber.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = MHRFC2_no_fiber.png; path = ../MHRFC2_no_fiber.png; sourceTree = "<group>"; };
+		90F15ADC157E892E009C70BC /* IDD_3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = IDD_3.png; path = ../IDD_3.png; sourceTree = "<group>"; };
+		90F15ADF157E8B85009C70BC /* IDD_4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = IDD_4.png; path = ../IDD_4.png; sourceTree = "<group>"; };
+		90F15AE1157E8F77009C70BC /* RDD_bottom.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = RDD_bottom.png; path = ../RDD_bottom.png; sourceTree = "<group>"; };
+		90FD2583158CC53B0094CC40 /* LED_Clear.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LED_Clear.png; sourceTree = "<group>"; };
+		90FD2586158CC5490094CC40 /* LEDYellow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LEDYellow.png; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		90983C6814C5A23700F51A10 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C7014C5A23700F51A10 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90983C8B14C5A23700F51A10 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C9114C5A23700F51A10 /* SenTestingKit.framework in Frameworks */,
+				90983C9214C5A23700F51A10 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		90983C6014C5A23700F51A10 = {
+			isa = PBXGroup;
+			children = (
+				90983C7514C5A23700F51A10 /* iBIRParser */,
+				90983C9514C5A23700F51A10 /* iBIRParserTests */,
+				90983C6E14C5A23700F51A10 /* Frameworks */,
+				90983C6C14C5A23700F51A10 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		90983C6C14C5A23700F51A10 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				90983C6B14C5A23700F51A10 /* iBIRParser.app */,
+				90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		90983C6E14C5A23700F51A10 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				90983C6F14C5A23700F51A10 /* Cocoa.framework */,
+				90983C9014C5A23700F51A10 /* SenTestingKit.framework */,
+				90983C7114C5A23700F51A10 /* Other Frameworks */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		90983C7114C5A23700F51A10 /* Other Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				90983C7214C5A23700F51A10 /* AppKit.framework */,
+				90983C7314C5A23700F51A10 /* CoreData.framework */,
+				90983C7414C5A23700F51A10 /* Foundation.framework */,
+			);
+			name = "Other Frameworks";
+			sourceTree = "<group>";
+		};
+		90983C7514C5A23700F51A10 /* iBIRParser */ = {
+			isa = PBXGroup;
+			children = (
+				90983C8114C5A23700F51A10 /* Document.h */,
+				90983C8214C5A23700F51A10 /* Document.m */,
+				90E2C6A914C64B4A001BB910 /* TextViewDisplayControl.h */,
+				90E2C6AA14C64B4A001BB910 /* TextViewDisplayControl.m */,
+				9086FEF014C9A5AC00D04AE1 /* OpenPlist.h */,
+				9086FEF114C9A5AC00D04AE1 /* OpenPlist.m */,
+				90B2A7D214CB11E6007168AB /* ProcessBIRFile.h */,
+				90B2A7D314CB11E6007168AB /* ProcessBIRFile.m */,
+				90D612F515585A220048B1AD /* ReconSummaryViewController.h */,
+				90D612F615585A220048B1AD /* ReconSummaryViewController.m */,
+				90E3313A15A9C03B00CEC82E /* RDDdiag.h */,
+				90E3313B15A9C03B00CEC82E /* RDDdiag.m */,
+				90983C8414C5A23700F51A10 /* Document.xib */,
+				90983C8714C5A23700F51A10 /* MainMenu.xib */,
+				90D612FF15586D610048B1AD /* RDDSummaryWindow.xib */,
+				90983C7614C5A23700F51A10 /* Supporting Files */,
+				90D288CA15A9FE2E000CD456 /* ChangeLog */,
+			);
+			path = iBIRParser;
+			sourceTree = "<group>";
+		};
+		90983C7614C5A23700F51A10 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				90894FB615AD93B000140C01 /* Icon.ico */,
+				90894FB415AD933700140C01 /* iBIRParse_Icon.png */,
+				90894FB215AD932100140C01 /* iBIRParse_Icon.png */,
+				9065B50715A7103F0087AEDC /* ReadMe.pdf */,
+				90FD2586158CC5490094CC40 /* LEDYellow.png */,
+				90FD2583158CC53B0094CC40 /* LED_Clear.png */,
+				90ABF785158BADE60009620E /* Internal.png */,
+				90340DE9157F71830003C4AA /* GCIFA-1.png */,
+				90F15AE1157E8F77009C70BC /* RDD_bottom.png */,
+				90F15ADF157E8B85009C70BC /* IDD_4.png */,
+				90F15ADC157E892E009C70BC /* IDD_3.png */,
+				9082C384157E24F000F2E8B0 /* IDD_2.png */,
+				9082C382157E246500F2E8B0 /* IDD.png */,
+				9082C380157E22E600F2E8B0 /* IDD_1.png */,
+				90EEEE42157C068A000C8D7B /* MHRFC2_no_fiber.png */,
+				90EEEE40157C05DD000C8D7B /* MHRFC2_No_Copper.png */,
+				90EEEE3D157C052B000C8D7B /* MHR2FC.png */,
+				905D0369157BB7B8001AE98F /* RDD.png */,
+				905D0367157BB4CF001AE98F /* MHR2FC_2.png */,
+				905D0363157BB25D001AE98F /* MHR-BP.png */,
+				905D0361157BB1A3001AE98F /* MHR-DP.png */,
+				905D035F157BAF61001AE98F /* blank.png */,
+				905D0357157BA913001AE98F /* rtm.png */,
+				905D0354157BA72E001AE98F /* RTM_Template.png */,
+				90ADF6B51577A9D900B8168E /* amber.png */,
+				90D612FD15586B3E0048B1AD /* Internal.icns */,
+				90D6130315586E120048B1AD /* arrows.png */,
+				90CC82B814D5BBEE00CF87A2 /* LED_Red_On.png */,
+				90CC82BB14D5BD1400CF87A2 /* LED_Green_On.png */,
+				90983C7714C5A23700F51A10 /* iBIRParser-Info.plist */,
+				90894FB815AD948100140C01 /* Icon.icns */,
+				90983C7814C5A23700F51A10 /* InfoPlist.strings */,
+				90983C7B14C5A23700F51A10 /* main.m */,
+				90983C7D14C5A23700F51A10 /* iBIRParser-Prefix.pch */,
+				90983C7E14C5A23700F51A10 /* Credits.rtf */,
+				90E2C6B114C65D54001BB910 /* Section_Information.plist */,
+				90900E8914DF3F0E009E4230 /* C_Calls.plist */,
+				90D6130115586E070048B1AD /* arrowsh.png */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		90983C9514C5A23700F51A10 /* iBIRParserTests */ = {
+			isa = PBXGroup;
+			children = (
+				90983C9B14C5A23800F51A10 /* iBIRParserTests.h */,
+				90983C9C14C5A23800F51A10 /* iBIRParserTests.m */,
+				90983C9614C5A23800F51A10 /* Supporting Files */,
+			);
+			path = iBIRParserTests;
+			sourceTree = "<group>";
+		};
+		90983C9614C5A23800F51A10 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				90983C9714C5A23800F51A10 /* iBIRParserTests-Info.plist */,
+				90983C9814C5A23800F51A10 /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		90983C6A14C5A23700F51A10 /* iBIRParser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90983CA014C5A23800F51A10 /* Build configuration list for PBXNativeTarget "iBIRParser" */;
+			buildPhases = (
+				90983C6714C5A23700F51A10 /* Sources */,
+				90983C6814C5A23700F51A10 /* Frameworks */,
+				90983C6914C5A23700F51A10 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iBIRParser;
+			productName = iBIRParser;
+			productReference = 90983C6B14C5A23700F51A10 /* iBIRParser.app */;
+			productType = "com.apple.product-type.application";
+		};
+		90983C8E14C5A23700F51A10 /* iBIRParserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 90983CA314C5A23800F51A10 /* Build configuration list for PBXNativeTarget "iBIRParserTests" */;
+			buildPhases = (
+				90983C8A14C5A23700F51A10 /* Sources */,
+				90983C8B14C5A23700F51A10 /* Frameworks */,
+				90983C8C14C5A23700F51A10 /* Resources */,
+				90983C8D14C5A23700F51A10 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				90983C9414C5A23700F51A10 /* PBXTargetDependency */,
+			);
+			name = iBIRParserTests;
+			productName = iBIRParserTests;
+			productReference = 90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		90983C6214C5A23700F51A10 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0430;
+			};
+			buildConfigurationList = 90983C6514C5A23700F51A10 /* Build configuration list for PBXProject "iBIRParser" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 90983C6014C5A23700F51A10;
+			productRefGroup = 90983C6C14C5A23700F51A10 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				90983C6A14C5A23700F51A10 /* iBIRParser */,
+				90983C8E14C5A23700F51A10 /* iBIRParserTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		90983C6914C5A23700F51A10 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C7A14C5A23700F51A10 /* InfoPlist.strings in Resources */,
+				90983C8014C5A23700F51A10 /* Credits.rtf in Resources */,
+				90983C8614C5A23700F51A10 /* Document.xib in Resources */,
+				90983C8914C5A23700F51A10 /* MainMenu.xib in Resources */,
+				90E2C6B214C65D54001BB910 /* Section_Information.plist in Resources */,
+				90CC82B914D5BBEE00CF87A2 /* LED_Red_On.png in Resources */,
+				90CC82BC14D5BD1400CF87A2 /* LED_Green_On.png in Resources */,
+				90900E8A14DF3F0E009E4230 /* C_Calls.plist in Resources */,
+				90D612FE15586B3E0048B1AD /* Internal.icns in Resources */,
+				90D6130015586D610048B1AD /* RDDSummaryWindow.xib in Resources */,
+				90D6130215586E080048B1AD /* arrowsh.png in Resources */,
+				90D6130415586E120048B1AD /* arrows.png in Resources */,
+				90ADF6B61577A9D900B8168E /* amber.png in Resources */,
+				905D0355157BA72E001AE98F /* RTM_Template.png in Resources */,
+				905D0358157BA913001AE98F /* rtm.png in Resources */,
+				905D0360157BAF61001AE98F /* blank.png in Resources */,
+				905D0362157BB1A3001AE98F /* MHR-DP.png in Resources */,
+				905D0364157BB25D001AE98F /* MHR-BP.png in Resources */,
+				905D0368157BB4CF001AE98F /* MHR2FC_2.png in Resources */,
+				905D036A157BB7B8001AE98F /* RDD.png in Resources */,
+				90EEEE3E157C052B000C8D7B /* MHR2FC.png in Resources */,
+				90EEEE41157C05DD000C8D7B /* MHRFC2_No_Copper.png in Resources */,
+				90EEEE43157C068A000C8D7B /* MHRFC2_no_fiber.png in Resources */,
+				9082C381157E22E600F2E8B0 /* IDD_1.png in Resources */,
+				9082C383157E246600F2E8B0 /* IDD.png in Resources */,
+				9082C385157E24F000F2E8B0 /* IDD_2.png in Resources */,
+				90F15ADD157E892E009C70BC /* IDD_3.png in Resources */,
+				90F15AE0157E8B85009C70BC /* IDD_4.png in Resources */,
+				90F15AE2157E8F77009C70BC /* RDD_bottom.png in Resources */,
+				90340DEA157F71830003C4AA /* GCIFA-1.png in Resources */,
+				90ABF786158BADE60009620E /* Internal.png in Resources */,
+				90FD2584158CC53B0094CC40 /* LED_Clear.png in Resources */,
+				90FD2587158CC5490094CC40 /* LEDYellow.png in Resources */,
+				9065B50815A7103F0087AEDC /* ReadMe.pdf in Resources */,
+				90D288CB15A9FE2E000CD456 /* ChangeLog in Resources */,
+				90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */,
+				90894FB515AD933700140C01 /* iBIRParse_Icon.png in Resources */,
+				90894FB715AD93B000140C01 /* Icon.ico in Resources */,
+				90894FB915AD948100140C01 /* Icon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90983C8C14C5A23700F51A10 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C9A14C5A23800F51A10 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		90983C8D14C5A23700F51A10 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		90983C6714C5A23700F51A10 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C7C14C5A23700F51A10 /* main.m in Sources */,
+				90983C8314C5A23700F51A10 /* Document.m in Sources */,
+				90E2C6AB14C64B4A001BB910 /* TextViewDisplayControl.m in Sources */,
+				9086FEF214C9A5AC00D04AE1 /* OpenPlist.m in Sources */,
+				90B2A7D414CB11E6007168AB /* ProcessBIRFile.m in Sources */,
+				90D612F715585A220048B1AD /* ReconSummaryViewController.m in Sources */,
+				90E3313C15A9C03B00CEC82E /* RDDdiag.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90983C8A14C5A23700F51A10 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90983C9D14C5A23800F51A10 /* iBIRParserTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		90983C9414C5A23700F51A10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90983C6A14C5A23700F51A10 /* iBIRParser */;
+			targetProxy = 90983C9314C5A23700F51A10 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		90983C7814C5A23700F51A10 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				90983C7914C5A23700F51A10 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		90983C7E14C5A23700F51A10 /* Credits.rtf */ = {
+			isa = PBXVariantGroup;
+			children = (
+				90983C7F14C5A23700F51A10 /* en */,
+			);
+			name = Credits.rtf;
+			sourceTree = "<group>";
+		};
+		90983C8414C5A23700F51A10 /* Document.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				90983C8514C5A23700F51A10 /* en */,
+			);
+			name = Document.xib;
+			sourceTree = "<group>";
+		};
+		90983C8714C5A23700F51A10 /* MainMenu.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				90983C8814C5A23700F51A10 /* en */,
+			);
+			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		90983C9814C5A23800F51A10 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				90983C9914C5A23800F51A10 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		90983C9E14C5A23800F51A10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		90983C9F14C5A23800F51A10 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		90983CA114C5A23800F51A10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
+				INFOPLIST_FILE = "iBIRParser/iBIRParser-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		90983CA214C5A23800F51A10 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
+				INFOPLIST_FILE = "iBIRParser/iBIRParser-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		90983CA414C5A23800F51A10 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
+				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
+				INFOPLIST_FILE = "iBIRParserTests/iBIRParserTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		90983CA514C5A23800F51A10 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
+				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
+				INFOPLIST_FILE = "iBIRParserTests/iBIRParserTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		90983C6514C5A23700F51A10 /* Build configuration list for PBXProject "iBIRParser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90983C9E14C5A23800F51A10 /* Debug */,
+				90983C9F14C5A23800F51A10 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		90983CA014C5A23800F51A10 /* Build configuration list for PBXNativeTarget "iBIRParser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90983CA114C5A23800F51A10 /* Debug */,
+				90983CA214C5A23800F51A10 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		90983CA314C5A23800F51A10 /* Build configuration list for PBXNativeTarget "iBIRParserTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90983CA414C5A23800F51A10 /* Debug */,
+				90983CA514C5A23800F51A10 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 90983C6214C5A23700F51A10 /* Project object */;
+}

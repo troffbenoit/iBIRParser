@@ -12,7 +12,8 @@
 
 
 - (NSMutableArray *) StartRDDUnitEval:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
+
     
     // reset our led array
     LED_ON_OFF_Array  =  nil;
@@ -24,12 +25,16 @@
     if ([sectionText count] != 0) {
         if(![self ParsePrepareCPP:sectionText]){
             result = FALSE;
+            NSLog(@"blah = %@", result);
         }else {
             result = TRUE;
+            NSLog(@"blah = %@", result);
         }
     }else {
         result = FALSE;
+        NSLog(@"blah = %@", result);
     }
+    NSLog(@"blah = %@", result);
     return LED_ON_OFF_Array;
 }
 
@@ -44,7 +49,7 @@
 //          Disk 124 BROKEN
 
 - (BOOL) ParsePrepareCPP:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     LED_ON_OFF_Array = [[NSMutableArray alloc] initWithObjects:@"GREEN", @"GREEN", @"GREEN", @"GREEN", @"GREEN", nil ];
     // Disk 120
     for (NSString *searchString in sectionText){
@@ -112,29 +117,29 @@
     return result;
 }
 - (BOOL) DiskProbeCPP:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     
     return result;
 }
 
 //  Eval the RDDUx info files
 - (BOOL) tRDDU1Info:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     
     return result;
 }
 - (BOOL) tRDDU2Info:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     
     return result;
 }
 - (BOOL) tRDDU3Info:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     
     return result;
 }
 - (BOOL) tRDDU4Info:(NSArray *)sectionText{
-    BOOL result;
+    BOOL result = FALSE;
     
     return result;
 }

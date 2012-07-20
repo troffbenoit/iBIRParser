@@ -21,7 +21,6 @@
 		9082C385157E24F000F2E8B0 /* IDD_2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9082C384157E24F000F2E8B0 /* IDD_2.png */; };
 		9086FEF214C9A5AC00D04AE1 /* OpenPlist.m in Sources */ = {isa = PBXBuildFile; fileRef = 9086FEF114C9A5AC00D04AE1 /* OpenPlist.m */; };
 		90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB215AD932100140C01 /* iBIRParse_Icon.png */; };
-		90894FB515AD933700140C01 /* iBIRParse_Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB415AD933700140C01 /* iBIRParse_Icon.png */; };
 		90894FB715AD93B000140C01 /* Icon.ico in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB615AD93B000140C01 /* Icon.ico */; };
 		90894FB915AD948100140C01 /* Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB815AD948100140C01 /* Icon.icns */; };
 		90900E8A14DF3F0E009E4230 /* C_Calls.plist in Resources */ = {isa = PBXBuildFile; fileRef = 90900E8914DF3F0E009E4230 /* C_Calls.plist */; };
@@ -392,7 +391,6 @@
 				9065B50815A7103F0087AEDC /* ReadMe.pdf in Resources */,
 				90D288CB15A9FE2E000CD456 /* ChangeLog in Resources */,
 				90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */,
-				90894FB515AD933700140C01 /* iBIRParse_Icon.png in Resources */,
 				90894FB715AD93B000140C01 /* Icon.ico in Resources */,
 				90894FB915AD948100140C01 /* Icon.icns in Resources */,
 			);

@@ -27,7 +27,7 @@
         stuff = [[NSMutableDictionary alloc] init];
         openplist = [[OpenPlist alloc] init];
         
-       
+        
         
         sectionList = [NSMutableArray arrayWithArray:[ openplist openPlistFileSectionsOfBIR:
                                                       @"Section_Information"]];
@@ -37,18 +37,18 @@
         thread = 0;
         
         //redirect NSLog to file
-      /*  NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,
-                                                             NSUserDomainMask, YES);
-        NSString *documentsDirectory = [paths objectAtIndex:0];
-        NSString *logPath = [documentsDirectory stringByAppendingPathComponent:@"iBIRParse_console.log"];
-        freopen([logPath fileSystemRepresentation],"a+",stderr);
-*/
+        /*  NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,
+         NSUserDomainMask, YES);
+         NSString *documentsDirectory = [paths objectAtIndex:0];
+         NSString *logPath = [documentsDirectory stringByAppendingPathComponent:@"iBIRParse_console.log"];
+         freopen([logPath fileSystemRepresentation],"a+",stderr);
+         */
     }
     return self;
 }
 
 - (void)applicationDidFinishLaunchingWithOptions{
-   // [self redirectConsoleLogToDocumentFolder];
+    // [self redirectConsoleLogToDocumentFolder];
 }
 - (void) redirectConsoleLogToDocumentFolder
 {
@@ -85,12 +85,14 @@
     
     NSCharacterSet *newlinespaces = [NSCharacterSet newlineCharacterSet];
     parts = [birLogFileContents componentsSeparatedByCharactersInSet:newlinespaces];
-    for (x = 0; x < [sectionList count]; x++) {
-        string = [sectionList objectAtIndex:x];
-        
+    //for (x = 0; x < [sectionList count]; x++) {
+     //   string = [sectionList objectAtIndex:x];
+    for (NSString *sectionString in sectionList) {
+     
         [parts enumerateObjectsUsingBlock:^(id obj, NSUInteger index, BOOL *stop){
             
-            if([obj localizedCaseInsensitiveCompare:string] == NSOrderedSame){
+            //if([obj localizedCaseInsensitiveCompare:string] == NSOrderedSame){
+            if([obj localizedCaseInsensitiveCompare:sectionString] == NSOrderedSame){
                 //NSLog(@"Object Found: %@ at index: %lu",obj, index);
                 NSString *location = [NSString stringWithFormat:@"%d", index];
                 [locationOfSectionInformation addObject:obj];
@@ -448,7 +450,7 @@
     NSString *temp = @" ";
     
     NSRange rangeForView;
-   // NSArray *itemsForView = [[NSArray alloc] init];
+    // NSArray *itemsForView = [[NSArray alloc] init];
     NSArray *itemsForView = nil;
     
     rangeForView = NSMakeRange( start, stop - start);
@@ -556,6 +558,7 @@
     dispatch_queue_t fileq = dispatch_queue_create("com.iBIRParser.valid", NULL);
     //  NSString* documentsFolder = [NSHomeDirectory() stringByAppendingPathComponent:@"Documents/iBIRParser"];
     //  NSString* documentsFolder = [NSHomeDirectory() stringByAppendingPathComponent:filePathBeingParsed];
+    
     NSString *documentsFolder = filePathBeingParsed;
     NSString* fileName = [NSString stringWithString:filename];
     
@@ -563,8 +566,20 @@
     NSLog(@"Path to Store data too: %@", path);
     
     dispatch_async(fileq, ^{
-        if ([[NSFileManager defaultManager] createFileAtPath:path contents:[stringToSave dataUsingEncoding:NSUTF8StringEncoding] attributes:nil]){
+        if ([[NSFileManager defaultManager] createFileAtPath:path 
+                                                    contents:[stringToSave dataUsingEncoding:NSUTF8StringEncoding] 
+                                                  attributes:nil]){
             NSLog(@"File %@ created sucessfully!", path);   
+           
+            //
+            // file size
+            
+            NSError *error = nil;
+            NSDictionary *fileAttributes = [[NSFileManager defaultManager] attributesOfItemAtPath:path error:&error];
+            
+            NSNumber *fileSizeNumber = [fileAttributes objectForKey:NSFileSize];
+            long long fileSize = [fileSizeNumber longLongValue];
+            NSLog(@"file size: %lld error: %@", fileSize, error);
         }
     });
     dispatch_release(fileq);

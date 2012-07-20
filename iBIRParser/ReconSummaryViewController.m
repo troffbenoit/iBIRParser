@@ -511,7 +511,7 @@
     //  NSArray *slotLabels = [[NSArray alloc] init];
     NSArray *slotLabels = nil;
     // NSArray *boardType = [[NSArray alloc] init];
-    NSArray *boardType = nil;
+    //NSArray *boardType = nil;
     // break up the file contents into MutableArray
     boardConfig = [fileContents componentsSeparatedByString:@"\n"];
     
@@ -748,7 +748,7 @@
     NSLog(@"RDDU1: %@", fileContents);
     // NSArray *fileContentByLine = [[NSArray alloc]init];
     NSArray *fileContentByLine = nil;
-    NSMutableArray *led_status_info = nil;
+    //NSMutableArray *led_status_info = nil;
   
     
     // Set unit to Green Condition prior to test's

@@ -54,7 +54,7 @@
 {
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,
                                                          NSUserDomainMask, YES);
-    NSString *documentsDirectory = [paths objectAtIndex:0];
+    NSString *documentsDirectory = paths[0];
     NSString *logPath = [documentsDirectory stringByAppendingPathComponent:@"iBIRParser_console_Log.log"];
     freopen([logPath fileSystemRepresentation],"a+",stderr);
 }
@@ -78,8 +78,8 @@
     
     //q = dispatch_queue_create("com.iBIRParser.valid", NULL);
     //__block BOOL localResults;
-    __block NSString *string = @"Bootup Printfs and Last Printfs Logged on the RTM";
-    __block int x = 0;
+  //  __block NSString *string = @"Bootup Printfs and Last Printfs Logged on the RTM";
+  //  __block int x = 0;
     
     birContents = birLogFileContents;
     
@@ -94,7 +94,7 @@
             //if([obj localizedCaseInsensitiveCompare:string] == NSOrderedSame){
             if([obj localizedCaseInsensitiveCompare:sectionString] == NSOrderedSame){
                 //NSLog(@"Object Found: %@ at index: %lu",obj, index);
-                NSString *location = [NSString stringWithFormat:@"%d", index];
+                NSString *location = [NSString stringWithFormat:@"%ld", index];
                 [locationOfSectionInformation addObject:obj];
                 [locationOfSectionInformation addObject:location];
                 //*stop=YES;
@@ -291,15 +291,15 @@
         // GCD for time expensive processes
         dispatch_async(sectionq, ^{  
             // Rack 1
-            start = [[processDataArray objectAtIndex:0]intValue];
-            stop = [[processDataArray objectAtIndex:2] intValue];
+            start = [processDataArray[0]intValue];
+            stop = [processDataArray[2] intValue];
             parsedStringResults = [self processSectionInfo:start : stop];
             
             [self saveStringToDocuments:parsedStringResults fileName:[NSString stringWithFormat: @"%@_R1_%@.txt",section1, fileBeingParsed]]; 
             
             // Rack 2
-            start = [[processDataArray objectAtIndex:1]intValue];
-            stop = [[processDataArray objectAtIndex:3] intValue];
+            start = [processDataArray[1]intValue];
+            stop = [processDataArray[3] intValue];
             parsedStringResults = [self processSectionInfo:start : stop];
             
             [self saveStringToDocuments:parsedStringResults fileName:[NSString stringWithFormat: @"%@_R2_%@.txt",section1, fileBeingParsed]];
@@ -519,7 +519,7 @@
     [locationOfSectionInformation enumerateObjectsUsingBlock:^(id obj, NSUInteger index, BOOL *stop){
         if([obj localizedCaseInsensitiveCompare:label_1] == NSOrderedSame){
             NSLog(@"Object Found: %@ at index: %lu",obj, index);
-            startLocation = [locationOfSectionInformation objectAtIndex:index +1];
+            startLocation = locationOfSectionInformation[index +1];
             [dataStartStops addObject:startLocation];
         }
     }];
@@ -527,7 +527,7 @@
     [locationOfSectionInformation enumerateObjectsUsingBlock:^(id obj, NSUInteger index, BOOL *stop){
         if([obj localizedCaseInsensitiveCompare:label_2] == NSOrderedSame){
             NSLog(@"Object Found: %@ at index: %lu",obj, index);
-            endLocation =  [locationOfSectionInformation objectAtIndex:index +1];
+            endLocation =  locationOfSectionInformation[index +1];
             [dataStartStops addObject:endLocation];
         }
     }];
@@ -577,7 +577,7 @@
             NSError *error = nil;
             NSDictionary *fileAttributes = [[NSFileManager defaultManager] attributesOfItemAtPath:path error:&error];
             
-            NSNumber *fileSizeNumber = [fileAttributes objectForKey:NSFileSize];
+            NSNumber *fileSizeNumber = fileAttributes[NSFileSize];
             long long fileSize = [fileSizeNumber longLongValue];
             NSLog(@"file size: %lld error: %@", fileSize, error);
         }

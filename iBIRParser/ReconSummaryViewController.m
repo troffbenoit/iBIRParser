@@ -156,7 +156,7 @@
 {
     
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
-    NSString *documentsDirectory = [paths objectAtIndex:0];
+    NSString *documentsDirectory = paths[0];
     
     documentsDirectory = [documentsDirectory stringByAppendingString:@"/iBIRParser/"];
     NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory  error:nil];  
@@ -524,7 +524,7 @@
                 NSLog(@"string does not contain Slot");
                 count++;
             } else {
-                tempString = [boardConfig objectAtIndex:count];
+                tempString = boardConfig[count];
                 slotLabels = [tempString componentsSeparatedByString:@" "];
                 break;
             }
@@ -537,62 +537,62 @@
             NSNumber *tempNum = [numberValue numberFromString:foo];
             if (tempNum) {
                 NSLog(@"Slot: %@", tempNum);
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:1]]) {
+                if ([tempNum isEqualToNumber:@1]) {
                     [Rack1_Slot_01 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_01_LED setHidden:NO];
                     [Rack1_Slot_01_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                     
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:2]]) {
+                if ([tempNum isEqualToNumber:@2]) {
                     [Rack1_Slot_02 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_02_LED setHidden:NO];
                     [Rack1_Slot_02_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                     
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:3]]) {
+                if ([tempNum isEqualToNumber:@3]) {
                     [Rack1_Slot_03 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_03_LED setHidden:NO];
                     [Rack1_Slot_03_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                     
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:4]]) {
+                if ([tempNum isEqualToNumber:@4]) {
                     [Rack1_Slot_04 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_04_LED setHidden:NO];
                     [Rack1_Slot_04_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                     
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:5]]) {
+                if ([tempNum isEqualToNumber:@5]) {
                     [Rack1_Slot_05 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_05_LED setHidden:NO];
                     [Rack1_Slot_05_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                     
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:6]]) {
+                if ([tempNum isEqualToNumber:@6]) {
                     [Rack1_Slot_06 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_06_LED setHidden:NO];
                     [Rack1_Slot_06_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:7]]) {
+                if ([tempNum isEqualToNumber:@7]) {
                     [Rack1_Slot_07 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_07_LED setHidden:NO];
                     [Rack1_Slot_07_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:8]]) {
+                if ([tempNum isEqualToNumber:@8]) {
                     [Rack1_Slot_08 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_08_LED setHidden:NO];
                     [Rack1_Slot_08_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:9]]) {
+                if ([tempNum isEqualToNumber:@9]) {
                     [Rack1_Slot_09 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_09_LED setHidden:NO];
                     [Rack1_Slot_09_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:10]]) {
+                if ([tempNum isEqualToNumber:@10]) {
                     [Rack1_Slot_10 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_10_LED setHidden:NO];
                     [Rack1_Slot_10_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 }
-                if ([tempNum isEqualToNumber:[NSNumber numberWithInteger:11]]) {
+                if ([tempNum isEqualToNumber:@11]) {
                     [Rack1_Slot_11 setImage:[NSImage imageNamed:@"MHR-BP.png"]];
                     [Rack1_Slot_11_LED setHidden:NO];
                     [Rack1_Slot_11_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
@@ -703,7 +703,7 @@
     
     // Get directory path info
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
-    NSString *documentsDirectory = [paths objectAtIndex:0];
+    NSString *documentsDirectory = paths[0];
     
     documentsDirectory = [documentsDirectory stringByAppendingString:@"/iBIRParser"];
     filePath = [NSString stringWithFormat:@"%@/%@/%@.txt", documentsDirectory, sectionName, sectionFileName];

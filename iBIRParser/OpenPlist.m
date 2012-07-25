@@ -33,8 +33,7 @@
         NSLog(@"Error reading plist: %@, format: %lu", errorDesc, format);
     }    
 
-    plistInformationArray = [NSMutableArray arrayWithArray:[dictionaryFromPlist
-                                                           objectForKey:@"Sections"]];
+    plistInformationArray = [NSMutableArray arrayWithArray:dictionaryFromPlist[@"Sections"]];
     NSLog(@"Sections of the RTM = %@", [plistInformationArray description]);
 
     return plistInformationArray;

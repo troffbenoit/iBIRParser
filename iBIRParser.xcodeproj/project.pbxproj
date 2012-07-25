@@ -23,6 +23,7 @@
 		90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB215AD932100140C01 /* iBIRParse_Icon.png */; };
 		90894FB715AD93B000140C01 /* Icon.ico in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB615AD93B000140C01 /* Icon.ico */; };
 		90894FB915AD948100140C01 /* Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 90894FB815AD948100140C01 /* Icon.icns */; };
+		908D70EB15BF779900C0EFDE /* SenseKey.plist in Resources */ = {isa = PBXBuildFile; fileRef = 908D70EA15BF779900C0EFDE /* SenseKey.plist */; };
 		90900E8A14DF3F0E009E4230 /* C_Calls.plist in Resources */ = {isa = PBXBuildFile; fileRef = 90900E8914DF3F0E009E4230 /* C_Calls.plist */; };
 		90983C7014C5A23700F51A10 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C6F14C5A23700F51A10 /* Cocoa.framework */; };
 		90983C7A14C5A23700F51A10 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 90983C7814C5A23700F51A10 /* InfoPlist.strings */; };
@@ -88,6 +89,7 @@
 		90894FB415AD933700140C01 /* iBIRParse_Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iBIRParse_Icon.png; path = ../iBIRParse_Icon.png; sourceTree = "<group>"; };
 		90894FB615AD93B000140C01 /* Icon.ico */ = {isa = PBXFileReference; lastKnownFileType = image.ico; name = Icon.ico; path = ../Icon.ico; sourceTree = "<group>"; };
 		90894FB815AD948100140C01 /* Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Icon.icns; sourceTree = SOURCE_ROOT; };
+		908D70EA15BF779900C0EFDE /* SenseKey.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SenseKey.plist; sourceTree = "<group>"; };
 		90900E8914DF3F0E009E4230 /* C_Calls.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = C_Calls.plist; sourceTree = "<group>"; };
 		90983C6B14C5A23700F51A10 /* iBIRParser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iBIRParser.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		90983C6F14C5A23700F51A10 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
@@ -224,6 +226,7 @@
 		90983C7614C5A23700F51A10 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				908D70EA15BF779900C0EFDE /* SenseKey.plist */,
 				90894FB615AD93B000140C01 /* Icon.ico */,
 				90894FB415AD933700140C01 /* iBIRParse_Icon.png */,
 				90894FB215AD932100140C01 /* iBIRParse_Icon.png */,
@@ -330,7 +333,7 @@
 		90983C6214C5A23700F51A10 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0430;
+				LastUpgradeCheck = 0440;
 			};
 			buildConfigurationList = 90983C6514C5A23700F51A10 /* Build configuration list for PBXProject "iBIRParser" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -393,6 +396,7 @@
 				90894FB315AD932100140C01 /* iBIRParse_Icon.png in Resources */,
 				90894FB715AD93B000140C01 /* Icon.ico in Resources */,
 				90894FB915AD948100140C01 /* Icon.icns in Resources */,
+				908D70EB15BF779900C0EFDE /* SenseKey.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -549,6 +553,7 @@
 		90983CA114C5A23800F51A10 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
 				INFOPLIST_FILE = "iBIRParser/iBIRParser-Info.plist";
@@ -560,6 +565,7 @@
 		90983CA214C5A23800F51A10 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
 				INFOPLIST_FILE = "iBIRParser/iBIRParser-Info.plist";
@@ -572,6 +578,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
+				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
@@ -586,6 +593,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
+				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";

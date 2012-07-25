@@ -57,7 +57,25 @@
         NSLog(@"Start Time: %@", start_time);
         
         //[self GetPathUserLibrary];
-    }
+        
+        //
+        // test area for sensekey plist
+         NSPropertyListFormat format;
+        NSString *errorDesc = nil;
+        NSMutableArray *plistInformationArray = nil;
+        NSString *plistPath = [[NSBundle mainBundle] pathForResource:@"SenseKey" ofType:@"plist"];
+        NSData *plistXML = [[NSFileManager defaultManager] contentsAtPath:plistPath];
+        NSDictionary *dictionaryFromPlist = (NSDictionary *)[NSPropertyListSerialization
+                                               propertyListFromData:plistXML
+                                               mutabilityOption:NSPropertyListMutableContainersAndLeaves
+                                               format:&format
+                                               errorDescription:&errorDesc];
+        if (!dictionaryFromPlist) {
+            NSLog(@"Error reading plist: %@, format: %lu", errorDesc, format);
+        }    
+        
+        plistInformationArray = [NSMutableArray arrayWithArray:dictionaryFromPlist[@"No Sense"]];
+        NSLog(@"No Sense = %@", [plistInformationArray description]);    }
     
     return self;
 }
@@ -71,7 +89,7 @@
     NSString *errorDesc = nil;
     NSPropertyListFormat format;
     
-    NSString *plistPath = [paths objectAtIndex:0];
+    NSString *plistPath = paths[0];
     plistPath = [plistPath stringByAppendingString:@"/Preferences/"];
     
     plistPath = [ plistPath stringByAppendingPathComponent:@"com.jupiter.development.tools.iBIRParser.LSSharedFileList.plist"];
@@ -171,7 +189,7 @@
 {
     NSError *error;
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES); 
-    NSString *documentsDirectory = [paths objectAtIndex:0]; // Get documents folder
+    NSString *documentsDirectory = paths[0]; // Get documents folder
     NSString *subDirectory = @"iBIRParser/";
     NSString *pathFileString = [subDirectory stringByAppendingString:filenameString];
     // NSString *dataPath = [documentsDirectory stringByAppendingPathComponent:@"iBIRParser/"];
@@ -237,9 +255,7 @@
     NSDictionary * zDict;
     
     if ([typeName compare:@"public.plain-text"] == NSOrderedSame ) {
-        zDict = [NSDictionary dictionaryWithObjectsAndKeys:
-                 NSPlainTextDocumentType,
-                 NSDocumentTypeDocumentAttribute,nil];
+        zDict = @{NSDocumentTypeDocumentAttribute: NSPlainTextDocumentType};
     } else {
         NSLog(@"ERROR: dataOfType pTypeName=%@",typeName);
         if (outError != NULL) {

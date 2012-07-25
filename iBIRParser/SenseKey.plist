@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>No Sense</key>
+	<array>
+		<string>0</string>
+		<string>00</string>
+		<string>00</string>
+		<string>No Error</string>
+		<string>0</string>
+		<string>5D</string>
+		<string>00</string>
+		<string>No Sense - PFA threshold reached</string>
+	</array>
+	<key>Soft Error</key>
+	<array>
+		<string>1</string>
+		<string>01</string>
+		<string>00</string>
+		<string>Recovered Write Error - No Index</string>
+		<string></string>
+	</array>
+	<key>Not Ready</key>
+	<array>
+		<string>2</string>
+		<string>04</string>
+		<string>00</string>
+		<string>Not Ready - Cause not reportable</string>
+		<string></string>
+	</array>
+</dict>
 </plist>

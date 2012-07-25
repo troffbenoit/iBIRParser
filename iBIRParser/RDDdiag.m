@@ -26,16 +26,16 @@
     if ([sectionText count] != 0) {
         if(![self ParsePrepareCPP:sectionText]){
             result = FALSE;
-            NSLog(@"blah = %@", result);
+            NSLog(@"blah = %c", result);
         }else {
             result = TRUE;
-            NSLog(@"blah = %@", result);
+            NSLog(@"blah = %c", result);
         }
     }else {
         result = FALSE;
-        NSLog(@"blah = %@", result);
+        NSLog(@"blah = %c", result);
     }
-    NSLog(@"blah = %@", result);
+    NSLog(@"blah = %c", result);
     return LED_ON_OFF_Array;
 }
 

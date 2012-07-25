@@ -55,7 +55,7 @@
 // starts entire process
 - (BOOL)validateFileContents:(NSString *)birLogFileContents : (NSString *)fileName : (NSString *)filePath;
 - (void)allTasksDone:(NSString *)message;
-- (void)setTriggerForAllDone;
+//- (void)setTriggerForAllDone;
 - (void)saveStringToDocuments:(NSString*) stringToSave fileName:(NSString *)filename;
 - (NSMutableArray *)getstartAndStopPoints:(NSString *)label_1 :(NSString *)label_2;
 - (NSString *)processStringFromArray:(NSArray *) items;

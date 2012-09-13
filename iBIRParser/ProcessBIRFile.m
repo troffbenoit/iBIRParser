@@ -27,8 +27,6 @@
         stuff = [[NSMutableDictionary alloc] init];
         openplist = [[OpenPlist alloc] init];
         
-        
-        
         sectionList = [NSMutableArray arrayWithArray:[ openplist openPlistFileSectionsOfBIR:
                                                       @"Section_Information"]];
         // GCD stuff
@@ -582,7 +580,7 @@
             NSLog(@"file size: %lld error: %@", fileSize, error);
         }
     });
-    dispatch_release(fileq);
+    //dispatch_release(fileq);
 }
 
 //

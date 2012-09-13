@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		90293C4915F4E621003AA9EE /* ApplicationDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 90293C4815F4E621003AA9EE /* ApplicationDelegate.m */; };
 		90340DEA157F71830003C4AA /* GCIFA-1.png in Resources */ = {isa = PBXBuildFile; fileRef = 90340DE9157F71830003C4AA /* GCIFA-1.png */; };
 		905D0355157BA72E001AE98F /* RTM_Template.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0354157BA72E001AE98F /* RTM_Template.png */; };
 		905D0358157BA913001AE98F /* rtm.png in Resources */ = {isa = PBXBuildFile; fileRef = 905D0357157BA913001AE98F /* rtm.png */; };
@@ -71,6 +72,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		90293C4715F4E621003AA9EE /* ApplicationDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ApplicationDelegate.h; sourceTree = "<group>"; };
+		90293C4815F4E621003AA9EE /* ApplicationDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ApplicationDelegate.m; sourceTree = "<group>"; };
 		90340DE9157F71830003C4AA /* GCIFA-1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "GCIFA-1.png"; path = "../GCIFA-1.png"; sourceTree = "<group>"; };
 		905D0354157BA72E001AE98F /* RTM_Template.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RTM_Template.png; sourceTree = "<group>"; };
 		905D0357157BA913001AE98F /* rtm.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = rtm.png; path = ../rtm.png; sourceTree = "<group>"; };
@@ -202,6 +205,8 @@
 		90983C7514C5A23700F51A10 /* iBIRParser */ = {
 			isa = PBXGroup;
 			children = (
+				90293C4715F4E621003AA9EE /* ApplicationDelegate.h */,
+				90293C4815F4E621003AA9EE /* ApplicationDelegate.m */,
 				90983C8114C5A23700F51A10 /* Document.h */,
 				90983C8214C5A23700F51A10 /* Document.m */,
 				90E2C6A914C64B4A001BB910 /* TextViewDisplayControl.h */,
@@ -438,6 +443,7 @@
 				90B2A7D414CB11E6007168AB /* ProcessBIRFile.m in Sources */,
 				90D612F715585A220048B1AD /* ReconSummaryViewController.m in Sources */,
 				90E3313C15A9C03B00CEC82E /* RDDdiag.m in Sources */,
+				90293C4915F4E621003AA9EE /* ApplicationDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -524,7 +530,7 @@
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				MACOSX_DEPLOYMENT_TARGET = 10.8;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 			};
@@ -545,7 +551,7 @@
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				MACOSX_DEPLOYMENT_TARGET = 10.8;
 				SDKROOT = macosx;
 			};
 			name = Release;

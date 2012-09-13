@@ -179,7 +179,7 @@
                                                 contents:[stringToSave dataUsingEncoding:NSUTF8StringEncoding] 
                                               attributes:nil];
     });
-    dispatch_release(fileq);
+    //dispatch_release(fileq);
 }
 
 //

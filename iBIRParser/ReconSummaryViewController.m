@@ -19,6 +19,7 @@
 
 @implementation ReconSummaryViewController
 @synthesize IDD_Unit_LED;
+@synthesize ScanPC_Unit_LED;
 @synthesize GCIFD_4_Status;
 @synthesize GCIFD_3_Status;
 @synthesize GCIFD_2_Status;
@@ -147,6 +148,8 @@
     [self rddu4ClearLeds];
     [self setSlotClearLED];
     [self setGCIFDClearLED];
+    [self iddClearLed];
+    [self scanPCClearLED];
 }
 
 //
@@ -249,6 +252,22 @@
 }
 
 //
+// Clear IDD LED
+//
+- (void)iddClearLed
+{
+    [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+}
+
+//
+// Scan PC LED Clear
+- (void)scanPCClearLED
+{
+    [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+}
+
+
+//
 // Set LED on on slots to clear
 //
 - (void)setSlotClearLED
@@ -336,7 +355,8 @@
     NSLog(@"Item Selected: %@", blah);
     
     
-    if(blah==(id) [NSNull null] || [blah length]==0 || blah ==@""){
+    //if(blah==(id) [NSNull null] || [blah length]==0 || blah == @"")
+    if (blah == (id) [NSNull null] || [blah length] == 0 || [blah  isEqualToString:@""]){
         NSLog(@"item string = null");
     }else{
         //
@@ -492,7 +512,26 @@
             [Rack1_Slot_16_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         }
         
-        // Prepare.cpp Parse
+        // Check ISPHost.c
+        // Rack 1 RTM
+        // Rack 2 RTM
+        // Scan PC
+        // IDD
+        blah = [BirSelect objectValueOfSelectedItem];
+        NSLog(@"Item Selected: %@", blah);
+        fileCreatedName = @"ISPHost.c_Info_";
+        fileCreatedName = [fileCreatedName stringByAppendingString:blah];
+        tempString = [self openSelectedSectionInfoTextFile:blah :fileCreatedName];
+        if ([tempString length] > 0) {
+            [self checkISPDevices:tempString];
+        }else {
+            NSLog(@"ISPHost.c info file parse = nil");
+            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [Rack2_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        }
+
         
     }
 }
@@ -515,7 +554,9 @@
     // break up the file contents into MutableArray
     boardConfig = [fileContents componentsSeparatedByString:@"\n"];
     
-    if ([boardConfig count] >= 8) {
+    
+    
+    if ([boardConfig count] >= 6) {
         
         // get slot count
         // from array
@@ -919,10 +960,10 @@
         }
     }
     // Check for Disk 120 being broken
-    search = @"RDD1 Disk 120 is BROKEN";
+    search = @"RDD2 Disk 120 is BROKEN";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
-        [RDDU1_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-        NSLog(@"RDDU1: Disk 120 is BROKEN");
+        [RDDU2_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        NSLog(@"RDDU2: Disk 120 is BROKEN");
     } 
     
     // Disk 121
@@ -937,10 +978,10 @@
         }
     }
     // Check for Disk 121 being broken
-    search = @"RDD1 Disk 121 is BROKEN";
+    search = @"RDD2 Disk 121 is BROKEN";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
-        [RDDU1_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-        NSLog(@"RDDU1: Disk 121 is BROKEN");
+        [RDDU2_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        NSLog(@"RDDU2: Disk 121 is BROKEN");
     } 
     
     // Disk 122
@@ -973,10 +1014,10 @@
         }
     }
     // Check for Disk 123 being broken
-    search = @"RDD1 Disk 123 is BROKEN";
+    search = @"RDD2 Disk 123 is BROKEN";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
-        [RDDU4_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-        NSLog(@"RDDU1: Disk 123 is BROKEN");
+        [RDDU2_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        NSLog(@"RDDU2: Disk 123 is BROKEN");
     } 
     
     // Disk 124
@@ -991,10 +1032,10 @@
         }
     }
     // Check for Disk 124 being broken
-    search = @"RDD1 Disk 124 is BROKEN";
+    search = @"RDD2 Disk 124 is BROKEN";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
-        [RDDU1_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-        NSLog(@"RDDU1: Disk 123 is BROKEN");
+        [RDDU2_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        NSLog(@"RDDU2: Disk 123 is BROKEN");
     } 
 }
 
@@ -1096,7 +1137,7 @@
     // Check for Disk 122 being broken
     search = @"RDD3 Disk 122 is BROKEN";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
-        [RDDU4_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        [RDDU3_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 122 is BROKEN");
     } 
     
@@ -1391,7 +1432,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 120"].location != NSNotFound) {
-                [RDDU1_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU3_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1400,7 +1441,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 121"].location != NSNotFound) {
-                [RDDU1_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU3_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1409,7 +1450,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 122"].location != NSNotFound) {
-                [RDDU1_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU3_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1418,7 +1459,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 123"].location != NSNotFound) {
-                [RDDU1_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU3_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1427,7 +1468,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 124"].location != NSNotFound) {
-                [RDDU1_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU3_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1438,7 +1479,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 120"].location != NSNotFound) {
-                [RDDU2_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU4_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1447,7 +1488,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 121"].location != NSNotFound) {
-                [RDDU2_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU4_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1456,7 +1497,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 122"].location != NSNotFound) {
-                [RDDU2_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU4_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1465,7 +1506,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 123"].location != NSNotFound) {
-                [RDDU2_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU4_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1474,7 +1515,7 @@
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
             if ([foo rangeOfString:@"Error on disk 124"].location != NSNotFound) {
-                [RDDU2_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [RDDU4_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
                 break;
             }
         }
@@ -1616,8 +1657,8 @@
 
 //
 // Rack #1
-// RECTASK.c
-//
+// Errors Found
+// Slot Error rack 1
 - (void)slotErrorRack1:(NSString *)fileContents
 {
     NSLog(@"Errors Found_R1_: %@", fileContents);
@@ -1628,45 +1669,45 @@
     // slot Error
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"Slot"].location != NSNotFound) {
-            if ([foo rangeOfString:@" 1,"].location != NSNotFound) {
+            if ([foo rangeOfString:@"Slot 1,"].location != NSNotFound) {
                 [Rack1_Slot_01_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 2,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 2,"].location != NSNotFound){
                 [Rack1_Slot_02_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 3,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 3,"].location != NSNotFound){
                 [Rack1_Slot_03_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 4,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 4,"].location != NSNotFound){
                 [Rack1_Slot_04_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 5,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 5,"].location != NSNotFound){
                 [Rack1_Slot_05_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 6,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 6,"].location != NSNotFound){
                 [Rack1_Slot_06_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 7,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 7,"].location != NSNotFound){
                 [Rack1_Slot_07_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 8,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 8,"].location != NSNotFound){
                 [Rack1_Slot_08_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 9,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 9,"].location != NSNotFound){
                 [Rack1_Slot_09_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 10,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 10,"].location != NSNotFound){
                 [Rack1_Slot_10_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 11,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 11,"].location != NSNotFound){
                 [Rack1_Slot_11_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 12,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 12,"].location != NSNotFound){
                 [Rack1_Slot_12_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 13,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 13,"].location != NSNotFound){
                 [Rack1_Slot_13_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 14,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 14,"].location != NSNotFound){
                 [Rack1_Slot_14_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 15,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 15,"].location != NSNotFound){
                 [Rack1_Slot_15_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 16,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 16,"].location != NSNotFound){
                 [Rack1_Slot_16_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 17,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 17,"].location != NSNotFound){
                 [Rack1_Slot_17_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 18,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 18,"].location != NSNotFound){
                 [Rack1_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 19,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 19,"].location != NSNotFound){
                 [Rack1_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 20,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 20,"].location != NSNotFound){
                 [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }
         }
@@ -1677,8 +1718,8 @@
 
 //
 // Rack #2
-// RECTASK.c
-//
+// Errors found
+// Slot Errors Rack 2
 - (void)slotErrorRack2:(NSString *)fileContents
 {
     NSLog(@"Errors Found_R2_: %@", fileContents);
@@ -1690,50 +1731,113 @@
     // slot Error
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"Slot"].location != NSNotFound) {
-            if ([foo rangeOfString:@" 1,"].location != NSNotFound) {
+            if ([foo rangeOfString:@"Slot 1,"].location != NSNotFound) {
                 [Rack1_Slot_01_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 2,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 2,"].location != NSNotFound){
                 [Rack2_Slot_02_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 3,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 3,"].location != NSNotFound){
                 [Rack2_Slot_03_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 4,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 4,"].location != NSNotFound){
                 [Rack2_Slot_04_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 5,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 5,"].location != NSNotFound){
                 [Rack2_Slot_05_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 6,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 6,"].location != NSNotFound){
                 [Rack2_Slot_06_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 7,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 7,"].location != NSNotFound){
                 [Rack2_Slot_07_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 8,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 8,"].location != NSNotFound){
                 [Rack2_Slot_08_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 9,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 9,"].location != NSNotFound){
                 [Rack2_Slot_09_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 10,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 10,"].location != NSNotFound){
                 [Rack2_Slot_10_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 11,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 11,"].location != NSNotFound){
                 [Rack2_Slot_11_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 12,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 12,"].location != NSNotFound){
                 [Rack2_Slot_12_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 13,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 13,"].location != NSNotFound){
                 [Rack2_Slot_13_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 14,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 14,"].location != NSNotFound){
                 [Rack2_Slot_14_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 15,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 15,"].location != NSNotFound){
                 [Rack2_Slot_15_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 16,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 16,"].location != NSNotFound){
                 [Rack2_Slot_16_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 17,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 17,"].location != NSNotFound){
                 [Rack2_Slot_17_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 18,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 18,"].location != NSNotFound){
                 [Rack2_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 19,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 19,"].location != NSNotFound){
                 [Rack2_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-            }else if([foo rangeOfString:@" 20,"].location != NSNotFound){
+            }else if([foo rangeOfString:@"Slot 20,"].location != NSNotFound){
                 [Rack2_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }
         }
         
     }
+}
+
+//
+// Status ISPHost.c
+// Check for RTM 1 RTM 2 IDD and Scan PC address
+//
+- (void)checkISPDevices:(NSString *)fileContents
+{
+    
+    NSLog(@"ISPHost: %@", fileContents);
+    //NSArray *fileContentByLine = [[NSArray alloc]init];
+    NSArray *fileContentByLine = nil;
+    
+    fileContentByLine = [fileContents componentsSeparatedByString:@"\n"];
+    
+    // 0x40 scan pc ok?
+    for (NSString *foo in fileContentByLine){
+        if ([foo rangeOfString:@"4 devices found: 0x40"].location != NSNotFound) {
+            [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+            break;
+        }else {
+            [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        }
+    }
+ 
+    
+    // Rack 1 RTM ok?
+    for (NSString *foo in fileContentByLine){
+        if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
+            if ([foo rangeOfString:@"0x41"].location != NSNotFound) {
+            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+            break;
+            }
+        }else {
+            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        }
+    }
+    
+  
+    // Rack 2 RTM ok?
+    for (NSString *foo in fileContentByLine){
+        if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
+            if ([foo rangeOfString:@"0x42"].location != NSNotFound) {
+                [Rack2_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+                break;
+            }
+        }else {
+            [Rack2_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        }
+    }
+    
+    // IDD ok?
+    for (NSString *foo in fileContentByLine){
+        if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
+            if ([foo rangeOfString:@"0x43"].location != NSNotFound) {
+                [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+                break;
+            }
+        }else {
+            [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+        }
+    }
+
 }
 
 @end

@@ -45,5 +45,7 @@
 	<string>err</string>
 	<string>SCSI_ERR.c</string>
 	<string>Queue.cpp</string>
+	<string>PRESEND.c</string>
+	<string>corpse_info.cpp</string>
 </array>
 </plist>

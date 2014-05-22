@@ -134,6 +134,10 @@
     // IDD LEDS
     __weak NSImageView *IDD_Unit_LED;
     
+    //
+    // Scan PC LED
+    __weak NSImageView *ScanPC_Unit_LED;
+    
     
 }
 @property (weak) IBOutlet NSComboBox *BirSelect;
@@ -253,4 +257,6 @@
 @property (weak) IBOutlet NSTextField *GCIFD_3_Status;
 @property (weak) IBOutlet NSTextField *GCIFD_4_Status;
 @property (weak) IBOutlet NSImageView *IDD_Unit_LED;
+@property (weak) IBOutlet NSImageView *ScanPC_Unit_LED;
+
 @end

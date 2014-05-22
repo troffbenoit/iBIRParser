@@ -42,6 +42,7 @@
          freopen([logPath fileSystemRepresentation],"a+",stderr);
          */
     }
+    
     return self;
 }
 
@@ -73,13 +74,9 @@
     
     fileBeingParsed = fileName;
     filePathBeingParsed = filePath;
-    
-    //q = dispatch_queue_create("com.iBIRParser.valid", NULL);
-    //__block BOOL localResults;
-  //  __block NSString *string = @"Bootup Printfs and Last Printfs Logged on the RTM";
-  //  __block int x = 0;
-    
+       
     birContents = birLogFileContents;
+   
     
     NSCharacterSet *newlinespaces = [NSCharacterSet newlineCharacterSet];
     parts = [birLogFileContents componentsSeparatedByCharactersInSet:newlinespaces];
@@ -131,6 +128,9 @@
     }
     // set file valid flip-flop
     fileValid = YES;
+    [[NSNotificationCenter defaultCenter]
+     postNotificationName:@"ProgressIndicatorStart"
+     object:self];
     
     // Versions Information
     [self ParseSectionInfo:@"Version Info" :@"Board Configuration"];
@@ -196,6 +196,9 @@
     dispatch_group_notify(fileMakerGroup, sectionq, ^{
         [self allTasksDone:@"done"]; 
     });
+    
+   
+    
     return fileValid;
 }
 
@@ -263,6 +266,7 @@
 //
 - (void)ParseSectionInfo:(NSString *)section1 : (NSString*)section2
 {
+    
     //NSMutableArray *processDataArray = [[NSMutableArray alloc] init];
     NSMutableArray *processDataArray = nil;
     
@@ -304,11 +308,15 @@
             //      NSLog(@"%@ section done", section1);
         });
     }else{
+        
         NSLog(@"\n\nFailed to find matched section pair for:\n%@\n%@\n\n", section1, section2);
         NSLog(@"Processed Data Array Info: %@\n\n", [processDataArray description] );
         NSLog(@"%@\nFailed to Find Matched Section Pairs\n/****  END OF Section Processing     *****/\n\n\n", [processDataArray description] );
         
+       
+        
         fileValid = NO;
+        
     }
     NSLog(@"%@\nSuccessful Parse\n/****  END OF Section Processing     *****/\n\n\n", [processDataArray description] );
 }
@@ -374,6 +382,13 @@
     //[self saveStringToDocuments:result fileName:[NSString stringWithFormat:@"Rack 1_%@.txt", dateStampString]];
     [self saveStringToDocuments:result fileName:[NSString stringWithFormat:@"Rack 1_%@.txt", fileBeingParsed]];
 }
+
+//
+// check for empty rack 1
+// Log
+
+
+
 
 //
 // Find rack 2 Start
@@ -444,7 +459,7 @@
 
 // Get section strings
 //
-- (NSString *)processSectionInfo:(int)start: (int)stop{
+- (NSString *)processSectionInfo:(int)start : (int)stop{
     NSString *temp = @" ";
     
     NSRange rangeForView;

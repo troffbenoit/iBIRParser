@@ -59,7 +59,7 @@
 - (void)saveStringToDocuments:(NSString*) stringToSave fileName:(NSString *)filename;
 - (NSMutableArray *)getstartAndStopPoints:(NSString *)label_1 :(NSString *)label_2;
 - (NSString *)processStringFromArray:(NSArray *) items;
-- (NSString *)processSectionInfo:(int)start: (int)stop;
+- (NSString *)processSectionInfo:(int)start : (int)stop;
 - (void)printdata:(NSString *)data;
 - (NSString *)timeStamp;
 - (void)ParseSectionInfo:(NSString *)section1 : (NSString*)section2;

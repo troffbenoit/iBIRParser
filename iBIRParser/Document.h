@@ -49,6 +49,8 @@
     // progress indicator
     __weak NSProgressIndicator *processIndicator;
 
+    NSProgressIndicator *_parseProcessIndicator;
+    BOOL progressIndicatorRunning;
 }
 
 @property (weak) IBOutlet NSView *documentView;
@@ -85,4 +87,5 @@
 
 
 @property (weak) IBOutlet NSProgressIndicator *processIndicator;
+@property (strong) IBOutlet NSProgressIndicator *parseProcessIndicator;
 @end

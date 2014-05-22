@@ -24,7 +24,7 @@
 @synthesize BirContentsCopyString;
 
 //
-// Initialize 
+// Initialize
 //
 - (id)init
 {
@@ -41,14 +41,24 @@
         [BIRLogValid_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         //[processIndicator setHidden:NO];
         //[processIndicator startAnimation:self];
-        
+        progressIndicatorRunning = FALSE;
+        [_parseProcessIndicator setHidden:YES];
         [[NSNotificationCenter defaultCenter] addObserver:self
-                                                 selector:@selector(receiveTestNotification:) 
+                                                 selector:@selector(receiveTestNotification:)
                                                      name:@"TestNotification"
                                                    object:nil];
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(receiveProgressIndicatorStart:)
+                                                     name:@"ProgressIndicatorStart"
+                                                   object:nil];
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(receiveProgressIndicatorStop:)
+                                                     name:@"ProgressIndicatorStop"
+                                                   object:nil];
+        
         NSDateFormatter *dateFormat = [[NSDateFormatter alloc] init];
         
-        [dateFormat setDateFormat: @"yyyy-MM-dd HH:mm:ss zzz"]; 
+        [dateFormat setDateFormat: @"yyyy-MM-dd HH:mm:ss zzz"];
         
         start  = [NSDate date];
         NSLog(@"Start = %@", start);
@@ -60,19 +70,19 @@
         
         //
         // test area for sensekey plist
-         NSPropertyListFormat format;
+        NSPropertyListFormat format;
         NSString *errorDesc = nil;
         NSMutableArray *plistInformationArray = nil;
         NSString *plistPath = [[NSBundle mainBundle] pathForResource:@"SenseKey" ofType:@"plist"];
         NSData *plistXML = [[NSFileManager defaultManager] contentsAtPath:plistPath];
         NSDictionary *dictionaryFromPlist = (NSDictionary *)[NSPropertyListSerialization
-                                               propertyListFromData:plistXML
-                                               mutabilityOption:NSPropertyListMutableContainersAndLeaves
-                                               format:&format
-                                               errorDescription:&errorDesc];
+                                                             propertyListFromData:plistXML
+                                                             mutabilityOption:NSPropertyListMutableContainersAndLeaves
+                                                             format:&format
+                                                             errorDescription:&errorDesc];
         if (!dictionaryFromPlist) {
             NSLog(@"Error reading plist: %@, format: %lu", errorDesc, format);
-        }    
+        }
         
         plistInformationArray = [NSMutableArray arrayWithArray:dictionaryFromPlist[@"No Sense"]];
         NSLog(@"No Sense = %@", [plistInformationArray description]);    }
@@ -106,19 +116,10 @@
         NSLog(@"Error reading plist: %@, format: %lu", errorDesc, format);
     }
     
-   // NSDictionary *blahDictionary = [temprecent objectForKey:@"RecentDocuments"];
-   // NSArray *blaharray = [blahDictionary objectForKey:@"CustomListItems"];
-    
-   // NSDictionary *blahblahdictionary = [blaharray objectAtIndex:0];
-   // NSString *getTheFuckingString = [blahblahdictionary objectForKey:@"Name"];
-   // NSData *foo = [blahblahdictionary objectForKey:@"Bookmark"];
-    
-  //  NSString *foobar = [NSString stringWithUTF8String:[foo bytes]];
-    
 }
 
 //
-// Make a copy of the BIR file that 
+// Make a copy of the BIR file that
 // is stored in a NSString
 //
 - (void)makeCopyOfBIRString:(NSString *)BIRContentsString
@@ -143,12 +144,16 @@
     if ([[notification name] isEqualToString:@"TestNotification"])
         NSLog (@"Successfully received the test notification!");
     [Status_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    [[NSNotificationCenter defaultCenter]
+     postNotificationName:@"ProgressIndicatorStop"
+     object:self];
+    
     //[processIndicator setHidden:YES];
     //[processIndicator stopAnimation:self];
     
     //NSDateFormatter *dateFormat = [[NSDateFormatter alloc] init];
     
-    //[dateFormat setDateFormat: @"yyyy-MM-dd HH:mm:ss zzz"]; 
+    //[dateFormat setDateFormat: @"yyyy-MM-dd HH:mm:ss zzz"];
     
     //stop_time = [dateFormat stringFromDate:[NSDate date]];
     //NSLog(@"Stop Time: %@", stop_time);
@@ -164,6 +169,21 @@
     
 }
 
+
+
+- (void)receiveProgressIndicatorStart:(NSNotification *)notification
+{
+    id sender = self;
+    [_parseProcessIndicator setHidden:NO ];
+    [_parseProcessIndicator startAnimation:sender];
+}
+
+- (void)receiveProgressIndicatorStop:(NSNotification *)notification
+{
+    id sender = self;
+    [_parseProcessIndicator setHidden:YES];
+    [_parseProcessIndicator stopAnimation:sender];
+}
 //
 // SAVE section data;
 - (void)saveStringToDocuments:(NSString*) stringToSave fileName:(NSString *)filename {
@@ -175,8 +195,8 @@
     NSString* path = [documentsFolder stringByAppendingPathComponent:fileName];
     
     dispatch_async(fileq, ^{
-        [[NSFileManager defaultManager] createFileAtPath:path 
-                                                contents:[stringToSave dataUsingEncoding:NSUTF8StringEncoding] 
+        [[NSFileManager defaultManager] createFileAtPath:path
+                                                contents:[stringToSave dataUsingEncoding:NSUTF8StringEncoding]
                                               attributes:nil];
     });
     //dispatch_release(fileq);
@@ -188,7 +208,7 @@
 - (void)makeFileStorageDirectory
 {
     NSError *error;
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES); 
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = paths[0]; // Get documents folder
     NSString *subDirectory = @"iBIRParser/";
     NSString *pathFileString = [subDirectory stringByAppendingString:filenameString];
@@ -198,7 +218,7 @@
     filePath = dataPath;
     
     if (![[NSFileManager defaultManager] fileExistsAtPath:dataPath]){
-        [[NSFileManager defaultManager] createDirectoryAtPath:dataPath withIntermediateDirectories:YES attributes:nil error:&error]; //Create folder  
+        [[NSFileManager defaultManager] createDirectoryAtPath:dataPath withIntermediateDirectories:YES attributes:nil error:&error]; //Create folder
     }else {
         NSLog(@"Create Directory Failed!!!\n");
     }
@@ -206,11 +226,13 @@
 }
 
 //
-// 
+//
 - (NSString *)windowNibName
 {
     // Override returning the nib file name of the document
     // If you need to use a subclass of NSWindowController or if your document supports multiple NSWindowControllers, you should remove this method and override -makeWindowControllers instead.
+    
+    
     return @"Document";
 }
 
@@ -231,7 +253,7 @@
     if(textRange.location != NSNotFound)
     {
         [Status_LED setImage:[NSImage imageNamed:@"amber.png"]];
-        
+        [_parseProcessIndicator setHidden:YES];
         //
         // start process of parsing file
         //
@@ -243,8 +265,13 @@
             [BIRLogValid_LED setImage:[NSImage imageNamed:@"amber.png"]];
         }
     }else{
-        
+        NSAlert *alert = [[NSAlert alloc] init];
+        [alert setMessageText:@"The log file name doesn't match log file Contents.\rCheck the name of file and contents!!\r\rProper BIR Naming: errlog.BIRYYMMDDHHMMSS.txt \rRename file, reopen and parse."];
+        [alert runModal];
+        NSLog(@"File name:%@ doesn't match what is contained in BIR Log.", tempDisplayName);
+        [_parseProcessIndicator setHidden:YES];
     }
+//[_parseProcessIndicator setHidden:YES];
 }
 
 //
@@ -260,8 +287,8 @@
         NSLog(@"ERROR: dataOfType pTypeName=%@",typeName);
         if (outError != NULL) {
             
-            *outError = [NSError errorWithDomain:NSOSStatusErrorDomain 
-                                            code:unimpErr 
+            *outError = [NSError errorWithDomain:NSOSStatusErrorDomain
+                                            code:unimpErr
                                         userInfo:NULL];
         }
         return NULL;
@@ -285,11 +312,15 @@
      [NSFont fontWithName:@"Monaco" size:26], NSFontAttributeName,
      [NSColor greenColor], NSForegroundColorAttributeName, nil];*/
     
-    /* NSAttributedString *fileContents = [[NSAttributedString alloc]
-     initWithData:data 
-     options:nil 
+    /*
+     NSAttributedString *fileContents = [[NSAttributedString alloc]
+     initWithData:data
+     options:nil
      documentAttributes:&attributes
-     error:outError]; */
+     error:outError]; 
+     */
+    
+    
     NSString *urlString = [[self fileURL] absoluteString];
     NSLog(@"File: %@", urlString);
     filenameString = [urlString lastPathComponent];
@@ -323,7 +354,7 @@
 }
 
 //
-// update text 
+// update text
 //
 - (IBAction)appendString:(id)sender
 {
@@ -361,13 +392,13 @@
 {
     
     BOOL test  = [processbirfile results];
-    NSLog(@"The value of the bool is %@\n", (test ? @"YES" : @"NO"));    
+    NSLog(@"The value of the bool is %@\n", (test ? @"YES" : @"NO"));
     NSLog(@"buffer locations: %@", [processbirfile locationOfSectionInformation]);
 }
 
 //
 // RECON status
-// 
+//
 - (IBAction)reconSummaryShow:(id)sender
 {
     

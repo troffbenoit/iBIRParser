@@ -33,7 +33,6 @@
 		90983C8314C5A23700F51A10 /* Document.m in Sources */ = {isa = PBXBuildFile; fileRef = 90983C8214C5A23700F51A10 /* Document.m */; };
 		90983C8614C5A23700F51A10 /* Document.xib in Resources */ = {isa = PBXBuildFile; fileRef = 90983C8414C5A23700F51A10 /* Document.xib */; };
 		90983C8914C5A23700F51A10 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 90983C8714C5A23700F51A10 /* MainMenu.xib */; };
-		90983C9114C5A23700F51A10 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C9014C5A23700F51A10 /* SenTestingKit.framework */; };
 		90983C9214C5A23700F51A10 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90983C6F14C5A23700F51A10 /* Cocoa.framework */; };
 		90983C9A14C5A23800F51A10 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 90983C9814C5A23800F51A10 /* InfoPlist.strings */; };
 		90983C9D14C5A23800F51A10 /* iBIRParserTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 90983C9C14C5A23800F51A10 /* iBIRParserTests.m */; };
@@ -108,8 +107,7 @@
 		90983C8214C5A23700F51A10 /* Document.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Document.m; sourceTree = "<group>"; };
 		90983C8514C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/Document.xib; sourceTree = "<group>"; };
 		90983C8814C5A23700F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iBIRParserTests.octest; sourceTree = BUILT_PRODUCTS_DIR; };
-		90983C9014C5A23700F51A10 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		90983C8F14C5A23700F51A10 /* iBIRParserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iBIRParserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		90983C9714C5A23800F51A10 /* iBIRParserTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "iBIRParserTests-Info.plist"; sourceTree = "<group>"; };
 		90983C9914C5A23800F51A10 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		90983C9B14C5A23800F51A10 /* iBIRParserTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = iBIRParserTests.h; sourceTree = "<group>"; };
@@ -155,7 +153,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				90983C9114C5A23700F51A10 /* SenTestingKit.framework in Frameworks */,
 				90983C9214C5A23700F51A10 /* Cocoa.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -177,7 +174,7 @@
 			isa = PBXGroup;
 			children = (
 				90983C6B14C5A23700F51A10 /* iBIRParser.app */,
-				90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */,
+				90983C8F14C5A23700F51A10 /* iBIRParserTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -186,7 +183,6 @@
 			isa = PBXGroup;
 			children = (
 				90983C6F14C5A23700F51A10 /* Cocoa.framework */,
-				90983C9014C5A23700F51A10 /* SenTestingKit.framework */,
 				90983C7114C5A23700F51A10 /* Other Frameworks */,
 			);
 			name = Frameworks;
@@ -329,8 +325,8 @@
 			);
 			name = iBIRParserTests;
 			productName = iBIRParserTests;
-			productReference = 90983C8F14C5A23700F51A10 /* iBIRParserTests.octest */;
-			productType = "com.apple.product-type.bundle";
+			productReference = 90983C8F14C5A23700F51A10 /* iBIRParserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -338,6 +334,7 @@
 		90983C6214C5A23700F51A10 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastTestingUpgradeCheck = 0510;
 				LastUpgradeCheck = 0500;
 			};
 			buildConfigurationList = 90983C6514C5A23700F51A10 /* Build configuration list for PBXProject "iBIRParser" */;
@@ -601,13 +598,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
 				COMBINE_HIDPI_IMAGES = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
 				INFOPLIST_FILE = "iBIRParserTests/iBIRParserTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Debug;
 		};
@@ -616,13 +612,12 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/iBIRParser.app/Contents/MacOS/iBIRParser";
 				COMBINE_HIDPI_IMAGES = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(DEVELOPER_LIBRARY_DIR)/Frameworks";
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iBIRParser/iBIRParser-Prefix.pch";
 				INFOPLIST_FILE = "iBIRParserTests/iBIRParserTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Release;
 		};

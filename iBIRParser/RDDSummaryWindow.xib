@@ -1007,242 +1007,242 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1761"/>
                     </imageView>
-                    <imageView id="1802">
+                    <imageView toolTip="GCIFAD reports ready status ISPDC_0  RED (Fail) Green(GOOD)" id="1802">
                         <rect key="frame" x="943" y="582" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1803"/>
                     </imageView>
-                    <imageView id="I2f-oL-sxk">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="I2f-oL-sxk">
                         <rect key="frame" x="946" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="Ssf-1J-POb"/>
                     </imageView>
-                    <imageView id="1931">
+                    <imageView toolTip="RTM Status. RED(fail) Green(Good)" id="1931">
                         <rect key="frame" x="983" y="662" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1932"/>
                     </imageView>
-                    <imageView id="1804">
+                    <imageView toolTip="GCIFAD reports ready status ISPDC_1 RED (Fail) Green(GOOD)" id="1804">
                         <rect key="frame" x="906" y="582" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1805"/>
                     </imageView>
-                    <imageView id="7WZ-AQ-SbM">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="7WZ-AQ-SbM">
                         <rect key="frame" x="907" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="mFx-D5-SMp"/>
                     </imageView>
-                    <imageView id="1806">
+                    <imageView toolTip="GCIFAD reports ready status ISPDC_2 RED (Fail) Green(GOOD)" id="1806">
                         <rect key="frame" x="868" y="582" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1807"/>
                     </imageView>
-                    <imageView id="Zwh-tB-i0f">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="Zwh-tB-i0f">
                         <rect key="frame" x="872" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="xzo-Nt-PdM"/>
                     </imageView>
-                    <imageView id="1808">
+                    <imageView toolTip="GCIFAD reports ready status ISPDC_3 RED (Fail) Green(GOOD)" id="1808">
                         <rect key="frame" x="834" y="582" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1809"/>
                     </imageView>
-                    <imageView id="ih7-VB-yGs">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="ih7-VB-yGs">
                         <rect key="frame" x="835" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="VC1-AC-XNq"/>
                     </imageView>
-                    <imageView id="1810">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1810">
                         <rect key="frame" x="798" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1811"/>
                     </imageView>
-                    <imageView id="1812">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1812">
                         <rect key="frame" x="761" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1813"/>
                     </imageView>
-                    <imageView id="1814">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1814">
                         <rect key="frame" x="724" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1815"/>
                     </imageView>
-                    <imageView id="1816">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1816">
                         <rect key="frame" x="687" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1817"/>
                     </imageView>
-                    <imageView id="1858">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1858">
                         <rect key="frame" x="650" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1859"/>
                     </imageView>
-                    <imageView id="1860">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1860">
                         <rect key="frame" x="613" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1861"/>
                     </imageView>
-                    <imageView id="1862">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1862">
                         <rect key="frame" x="578" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1863"/>
                     </imageView>
-                    <imageView id="1864">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1864">
                         <rect key="frame" x="537" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1865"/>
                     </imageView>
-                    <imageView id="1866">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1866">
                         <rect key="frame" x="502" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1867"/>
                     </imageView>
-                    <imageView id="1868">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1868">
                         <rect key="frame" x="465" y="737" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1869"/>
                     </imageView>
-                    <imageView id="1870">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1870">
                         <rect key="frame" x="426" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1871"/>
                     </imageView>
-                    <imageView id="1872">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1872">
                         <rect key="frame" x="391" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1873"/>
                     </imageView>
-                    <imageView id="1874">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1874">
                         <rect key="frame" x="354" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1875"/>
                     </imageView>
-                    <imageView id="1876">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1876">
                         <rect key="frame" x="317" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1877"/>
                     </imageView>
-                    <imageView id="1878">
+                    <imageView toolTip="Slot Status.  RED (Fail) Green (Good)" id="1878">
                         <rect key="frame" x="282" y="736" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1879"/>
                     </imageView>
-                    <imageView id="1818">
+                    <imageView toolTip="Slot Status" id="1818">
                         <rect key="frame" x="280" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1819"/>
                     </imageView>
-                    <imageView id="1822">
+                    <imageView toolTip="Slot Status" id="1822">
                         <rect key="frame" x="317" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1823"/>
                     </imageView>
-                    <imageView id="1824">
+                    <imageView toolTip="Slot Status" id="1824">
                         <rect key="frame" x="354" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1825"/>
                     </imageView>
-                    <imageView id="1826">
+                    <imageView toolTip="Slot Status" id="1826">
                         <rect key="frame" x="389" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1827"/>
                     </imageView>
-                    <imageView id="1828">
+                    <imageView toolTip="Slot Status" id="1828">
                         <rect key="frame" x="426" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1829"/>
                     </imageView>
-                    <imageView id="1830">
+                    <imageView toolTip="Slot Status" id="1830">
                         <rect key="frame" x="463" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1831"/>
                     </imageView>
-                    <imageView id="1832">
+                    <imageView toolTip="Slot Status" id="1832">
                         <rect key="frame" x="502" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1833"/>
                     </imageView>
-                    <imageView id="1834">
+                    <imageView toolTip="Slot Status" id="1834">
                         <rect key="frame" x="537" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1835"/>
                     </imageView>
-                    <imageView id="1836">
+                    <imageView toolTip="Slot Status" id="1836">
                         <rect key="frame" x="578" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1837"/>
                     </imageView>
-                    <imageView id="1838">
+                    <imageView toolTip="Slot Status" id="1838">
                         <rect key="frame" x="613" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1839"/>
                     </imageView>
-                    <imageView id="1899">
+                    <imageView toolTip="GCIF-D Status Red = 0  Yellow = 1  Green = 2" id="1899">
                         <rect key="frame" x="658" y="118" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1900"/>
                     </imageView>
-                    <imageView id="1901">
+                    <imageView toolTip="GCIF-D Status Red = 0  Yellow = 1  Green = 2" id="1901">
                         <rect key="frame" x="751" y="118" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1902"/>
                     </imageView>
-                    <imageView id="1903">
+                    <imageView toolTip="GCIF-D Status Red = 0  Yellow = 1  Green = 2" id="1903">
                         <rect key="frame" x="848" y="118" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1904"/>
                     </imageView>
-                    <imageView id="1905">
+                    <imageView toolTip="GCIF-D Status Red = 0  Yellow = 1  Green = 2" id="1905">
                         <rect key="frame" x="942" y="118" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1906"/>
                     </imageView>
-                    <imageView id="1840">
+                    <imageView toolTip="Slot Status" id="1840">
                         <rect key="frame" x="650" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1841"/>
                     </imageView>
-                    <imageView id="1842">
+                    <imageView toolTip="Slot Status" id="1842">
                         <rect key="frame" x="687" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1843"/>
                     </imageView>
-                    <imageView id="1844">
+                    <imageView toolTip="Slot Status" id="1844">
                         <rect key="frame" x="724" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1845"/>
                     </imageView>
-                    <imageView id="1846">
+                    <imageView toolTip="Slot Status" id="1846">
                         <rect key="frame" x="761" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1847"/>
                     </imageView>
-                    <imageView id="1848">
+                    <imageView toolTip="Slot Status" id="1848">
                         <rect key="frame" x="798" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1849"/>
                     </imageView>
-                    <imageView id="1850">
+                    <imageView toolTip="Slot Status" id="1850">
                         <rect key="frame" x="835" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1851"/>
                     </imageView>
-                    <imageView id="1852">
+                    <imageView toolTip="Slot Status" id="1852">
                         <rect key="frame" x="872" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1853"/>
                     </imageView>
-                    <imageView id="1854">
+                    <imageView toolTip="Slot Status" id="1854">
                         <rect key="frame" x="909" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1855"/>
                     </imageView>
-                    <imageView id="1856">
+                    <imageView toolTip="Slot Status" id="1856">
                         <rect key="frame" x="946" y="413" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1857"/>
                     </imageView>
-                    <imageView id="1933">
+                    <imageView toolTip="Slot Status" id="1933">
                         <rect key="frame" x="983" y="343" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1934"/>
@@ -1262,22 +1262,22 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1758"/>
                     </imageView>
-                    <imageView id="1965">
+                    <imageView toolTip="ERROR RAID Not Ready.  Maintenance Required. Transport Error: Timeout" id="1965">
                         <rect key="frame" x="226" y="467" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1966"/>
                     </imageView>
-                    <imageView id="1967">
+                    <imageView toolTip="ERROR RAID Not Ready.  Maintenance Required. Transport Error: Timeout" id="1967">
                         <rect key="frame" x="114" y="467" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1968"/>
                     </imageView>
-                    <imageView id="1969">
+                    <imageView toolTip="ERROR RAID Not Ready.  Maintenance Required. Transport Error: Timeout" id="1969">
                         <rect key="frame" x="114" y="150" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1970"/>
                     </imageView>
-                    <imageView id="1971">
+                    <imageView toolTip="ERROR RAID Not Ready.  Maintenance Required. Transport Error: Timeout" id="1971">
                         <rect key="frame" x="226" y="148" width="15" height="15"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="1972"/>
@@ -1584,12 +1584,12 @@
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <imageView id="2053">
+                    <imageView toolTip="Device Found at address 0x40" id="2053">
                         <rect key="frame" x="49" y="21" width="48" height="48"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" imageFrameStyle="grayBezel" image="LED_Green_On" id="2054"/>
                     </imageView>
-                    <imageView id="2055">
+                    <imageView toolTip="Device found at address 0x43" id="2055">
                         <rect key="frame" x="352" y="46" width="15" height="14"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="LED_Green_On" id="2056"/>

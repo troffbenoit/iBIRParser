@@ -152,6 +152,10 @@
 @property (weak) IBOutlet NSImageView *Rack1_Slot_09;
 @property (weak) IBOutlet NSImageView *Rack1_Slot_10;
 @property (weak) IBOutlet NSImageView *Rack1_Slot_11;
+@property (weak) IBOutlet NSImageView *Rack1_Slot_19_Error;
+@property (weak) IBOutlet NSImageView *Rack1_Slot_18_Error;
+@property (weak) IBOutlet NSImageView *Rack1_Slot_17_Error;
+@property (weak) IBOutlet NSImageView *Rack1_Slot_16_Error;
 
 
 //

@@ -294,6 +294,10 @@
     [Rack1_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     [Rack1_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+    [_Rack1_Slot_19_Error setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+    [_Rack1_Slot_18_Error setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+    [_Rack1_Slot_17_Error setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+    [_Rack1_Slot_16_Error setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     
     //
     // Rack2
@@ -317,6 +321,8 @@
     [Rack2_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     [Rack2_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     [Rack2_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
+    
+    
 }
 
 //
@@ -652,12 +658,16 @@
     [Rack1_Slot_15_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [Rack1_Slot_16_LED setHidden:NO];
     [Rack1_Slot_16_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    [_Rack1_Slot_16_Error setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [Rack1_Slot_17_LED setHidden:NO];
     [Rack1_Slot_17_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    [_Rack1_Slot_17_Error setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [Rack1_Slot_18_LED setHidden:NO];
     [Rack1_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    [_Rack1_Slot_18_Error setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [Rack1_Slot_19_LED setHidden:NO];
     [Rack1_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    [_Rack1_Slot_19_Error setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [Rack1_Slot_RTM_LED setHidden:NO];
     [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     
@@ -1700,13 +1710,13 @@
             }else if([foo rangeOfString:@"Slot 15,"].location != NSNotFound){
                 [Rack1_Slot_15_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }else if([foo rangeOfString:@"Slot 16,"].location != NSNotFound){
-                [Rack1_Slot_16_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [_Rack1_Slot_16_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }else if([foo rangeOfString:@"Slot 17,"].location != NSNotFound){
-                [Rack1_Slot_17_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [_Rack1_Slot_17_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }else if([foo rangeOfString:@"Slot 18,"].location != NSNotFound){
-                [Rack1_Slot_18_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [_Rack1_Slot_18_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }else if([foo rangeOfString:@"Slot 19,"].location != NSNotFound){
-                [Rack1_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+                [_Rack1_Slot_19_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }else if([foo rangeOfString:@"Slot 20,"].location != NSNotFound){
                 [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }

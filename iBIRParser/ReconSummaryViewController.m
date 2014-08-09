@@ -123,13 +123,13 @@
 {
     [super windowDidLoad];
     
-    //NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:@"/Users/sbenoit/Documents/iBIRParser"  error:nil];  
+    //NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:@"/Users/sbenoit/Documents/iBIRParser"  error:nil];
     
     /*  NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
      NSString *documentsDirectory = [paths objectAtIndex:0];
      
      documentsDirectory = [documentsDirectory stringByAppendingString:@"/iBIRParser/"];
-     NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory  error:nil];  
+     NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory  error:nil];
      
      NSLog(@"content: %@", [content description]);
      NSUInteger index = [content indexOfObject:@".DS_Store"];
@@ -138,7 +138,7 @@
      [BirSelect addItemsWithObjectValues:content];
      */
     [self updateComboBoxFileList];
-    [self clearSlots];  
+    [self clearSlots];
     
     //
     // set all the RDD status LEDs to clear
@@ -162,7 +162,7 @@
     NSString *documentsDirectory = paths[0];
     
     documentsDirectory = [documentsDirectory stringByAppendingString:@"/iBIRParser/"];
-    NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory  error:nil];  
+    NSMutableArray *content = (NSMutableArray *)[[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory  error:nil];
     
     NSLog(@"content: %@", [content description]);
     //NSUInteger index = [content indexOfObject:@".DS_Store"];
@@ -335,7 +335,7 @@
     [GCIFD_3_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     [GCIFD_4_LED setImage:[NSImage imageNamed:@"LED_Clear.png"]];
     
-    GCIFD_1_Status.stringValue = @"Status = 0"; 
+    GCIFD_1_Status.stringValue = @"Status = 0";
     GCIFD_2_Status.stringValue = @"Status = 0";
     GCIFD_3_Status.stringValue = @"Status = 0";
     GCIFD_4_Status.stringValue = @"Status = 0";
@@ -348,13 +348,13 @@
 {
     NSString *fileCreatedName = @"";
     NSString *tempString = @"";
-   // NSUInteger numberOfItems = 0;
-   // NSUInteger indexOfItems = 0;
+    // NSUInteger numberOfItems = 0;
+    // NSUInteger indexOfItems = 0;
     NSString *blah = nil;
     
     
     //numberOfItems = [sender numberOfItems];
-   // indexOfItems = [sender indexOfSelectedItem];
+    // indexOfItems = [sender indexOfSelectedItem];
     //blah = [BirSelect itemObjectValueAtIndex:indexOfItems];
     
     blah = [BirSelect objectValueOfSelectedItem];
@@ -374,7 +374,7 @@
         [self rddu4ClearLeds];
         [self setGCIFDClearLED];
         
-        // Section 
+        // Section
         
         // Board rack 1
         blah = [BirSelect objectValueOfSelectedItem];
@@ -382,12 +382,35 @@
         fileCreatedName = @"Board Configuration_R1_";
         fileCreatedName = [fileCreatedName stringByAppendingString:blah];
         tempString = [self openSelectedSectionInfoTextFile:blah :fileCreatedName];
+        if(![tempString length])
+        {
+            empty = TRUE;
+        }else{
+            empty = FALSE;
+        }
         
         // take the tempString and parse out the contents
         NSInteger boardCount = [self getRackOneBoardConfiguration:tempString];
         NSLog(@"Board Count = %ld", boardCount);
         
-    
+        //
+        // Rack 1 no log info
+        if (boardCount < 8)
+        {
+            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [_Rack1_Slot_19_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [_Rack1_Slot_18_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [_Rack1_Slot_17_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [_Rack1_Slot_16_Error setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [Rack1_Slot_15_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [Rack1_Slot_14_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [Rack1_Slot_13_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            [Rack1_Slot_12_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
+            
+        }else{
+            NSLog(@"Rack 1 not empty");
+        }
+        
         //
         // RDDU1
         // Opens tRDDU1_Info_XXX.txt file and parse values
@@ -416,7 +439,7 @@
         }else {
             NSLog(@"RDDU2 Info file parse resulted in nil");
         }
-          
+        
         //
         // RDDU3
         //
@@ -430,7 +453,7 @@
         }else {
             NSLog(@"RDDU3 Info file parse resulted in nil");
         }
-   
+        
         
         //
         // RDDU4
@@ -445,7 +468,7 @@
         }else {
             NSLog(@"RDDU4 Info file parse resulted in nil");
         }
-  
+        
         
         //
         // SCSI_ERR
@@ -455,7 +478,7 @@
         fileCreatedName = [fileCreatedName stringByAppendingString:blah];
         tempString = [self openSelectedSectionInfoTextFile:blah :fileCreatedName];
         [self scsiError:tempString];
- 
+        
         
         //
         // Gantry Status
@@ -470,7 +493,7 @@
         }else {
             NSLog(@"Gantry Status info file parse = nil");
         }
-  
+        
         
         //Rack #1
         // Node Assetion aka slot error
@@ -485,7 +508,7 @@
         }else {
             NSLog(@"RECTASK.c Rack #1 info file parse = nil");
         }
- 
+        
         
         // Rack #2
         // Node Assetion aka slot error
@@ -500,7 +523,7 @@
         }else {
             NSLog(@"RECTASK.c Rack #2 info file parse = nil");
         }
- 
+        
         
         // Rack #1 ISPDC check
         blah = [BirSelect objectValueOfSelectedItem];
@@ -537,8 +560,6 @@
             [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         }
-
-        
     }
 }
 
@@ -668,8 +689,8 @@
     [Rack1_Slot_19_LED setHidden:NO];
     [Rack1_Slot_19_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     [_Rack1_Slot_19_Error setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
-    [Rack1_Slot_RTM_LED setHidden:NO];
-    [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+    //[Rack1_Slot_RTM_LED setHidden:NO];
+    //[Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
     
     // Rack 2
     [Rack2_Slot_01_LED setHidden:NO];
@@ -727,13 +748,13 @@
     //
     // IDD
     
-    
+    boardCount = [boardConfig count];
     return  boardCount;
     
 }
 
 //
-// Check board configuration file and 
+// Check board configuration file and
 // set the proper image to the proper slot for Rack 1 and Rack 2
 - (void)setBoardsIntoSlots
 {
@@ -747,7 +768,7 @@
 - (NSString *)openSelectedSectionInfoTextFile:(NSString *)sectionName : (NSString *)sectionFileName
 {
     NSString *tempString = @"";
-   // NSString *theContents = @"";
+    // NSString *theContents = @"";
     NSString *filePath = @"";
     NSData *dataBuffer;
     NSError *error;
@@ -759,7 +780,7 @@
     documentsDirectory = [documentsDirectory stringByAppendingString:@"/iBIRParser"];
     filePath = [NSString stringWithFormat:@"%@/%@/%@.txt", documentsDirectory, sectionName, sectionFileName];
     
-    // 
+    //
     // see if the file exists
     NSFileManager *filemgr;
     
@@ -790,7 +811,7 @@
 //    Test methods to find failure points in text files
 //
 
-// 
+//
 // Get status of RDDU1
 //
 
@@ -800,7 +821,7 @@
     // NSArray *fileContentByLine = [[NSArray alloc]init];
     NSArray *fileContentByLine = nil;
     //NSMutableArray *led_status_info = nil;
-  
+    
     
     // Set unit to Green Condition prior to test's
     [RDDU1_Unit_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
@@ -812,7 +833,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU1_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU1: NO ERROR - RAID is NOT Ready");
-    } 
+    }
     
     //
     // Test for Transport Error: Port Unavailble
@@ -829,7 +850,7 @@
         [RDDU1_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU1: Transport Error: Timeout");
     }
-
+    
     
     //
     // Test for Maintenance Required
@@ -837,12 +858,12 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU1_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU1: MAINTENANCE REQUIRED FOR RDD1");
-    } 
+    }
     
     //
     // check each drive
     fileContentByLine = [fileContents componentsSeparatedByString:@"\n"];
-                       
+    
     // Disk 120
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"Disk 120"].location == NSNotFound) {
@@ -903,7 +924,7 @@
     }
 }
 
-// 
+//
 // Get status of RDDU2
 //
 
@@ -923,7 +944,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: NO ERROR - RAID is NOT Ready");
-    } 
+    }
     
     //
     // Test for Transport Error: Port Unavailble
@@ -940,7 +961,7 @@
         [RDDU2_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Transport Error: Timeout");
     }
-
+    
     
     //
     // Test for Maintenance Required
@@ -948,14 +969,14 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: MAINTENANCE REQUIRED FOR RDD1");
-    } 
+    }
     
     //
     // check each drive
     //
     // Check for  Disk Ready
     // Check for Disk Broken
-    // 
+    //
     fileContentByLine = [fileContents componentsSeparatedByString:@"\n"];
     
     // Disk 120
@@ -974,7 +995,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Disk 120 is BROKEN");
-    } 
+    }
     
     // Disk 121
     for (NSString *foo in fileContentByLine){
@@ -992,7 +1013,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Disk 121 is BROKEN");
-    } 
+    }
     
     // Disk 122
     for (NSString *foo in fileContentByLine){
@@ -1010,7 +1031,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Disk 122 is BROKEN");
-    } 
+    }
     
     // Disk 123
     for (NSString *foo in fileContentByLine){
@@ -1028,7 +1049,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Disk 123 is BROKEN");
-    } 
+    }
     
     // Disk 124
     for (NSString *foo in fileContentByLine){
@@ -1046,10 +1067,10 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU2_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU2: Disk 123 is BROKEN");
-    } 
+    }
 }
 
-// 
+//
 // Get status of RDDU3
 //
 - (void)statusRDDU3:(NSString *)fileContents
@@ -1067,7 +1088,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: NO ERROR - RAID is NOT Ready");
-    } 
+    }
     
     //
     // Test for Transport Error: Port Unavailble
@@ -1084,14 +1105,14 @@
         [RDDU3_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Transport Error: Timeout");
     }
-
+    
     //
     // Test for Maintenance Required
     search = @"MAINTENANCE REQUIRED FOR RDD1";
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: MAINTENANCE REQUIRED FOR RDD1");
-    } 
+    }
     
     //
     // check each drive
@@ -1113,7 +1134,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 120 is BROKEN");
-    } 
+    }
     
     // Disk 121
     for (NSString *foo in fileContentByLine){
@@ -1131,7 +1152,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 121 is BROKEN");
-    } 
+    }
     
     // Disk 122
     for (NSString *foo in fileContentByLine){
@@ -1149,7 +1170,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 122 is BROKEN");
-    } 
+    }
     
     // Disk 123
     for (NSString *foo in fileContentByLine){
@@ -1167,7 +1188,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 123 is BROKEN");
-    } 
+    }
     
     // Disk 124
     for (NSString *foo in fileContentByLine){
@@ -1185,10 +1206,10 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU3_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU3: Disk 124 is BROKEN");
-    } 
+    }
 }
 
-// 
+//
 // Get status of RDDU4
 //
 - (void)statusRDDU4:(NSString *)fileContents
@@ -1206,7 +1227,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: NO ERROR - RAID is NOT Ready");
-    } 
+    }
     
     //
     // Test for Transport Error: Port Unavailble
@@ -1231,7 +1252,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: MAINTENANCE REQUIRED FOR RDD1");
-    } 
+    }
     
     //
     // check each drive
@@ -1253,7 +1274,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Drive_120_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: Disk 120 is BROKEN");
-    } 
+    }
     
     // Disk 121
     for (NSString *foo in fileContentByLine){
@@ -1271,7 +1292,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Drive_121_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: Disk 121 is BROKEN");
-    } 
+    }
     
     // Disk 122
     for (NSString *foo in fileContentByLine){
@@ -1281,7 +1302,7 @@
             if ([foo rangeOfString:@"Ready"].location != NSNotFound) {
                 [RDDU4_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
                 break;
-            }                
+            }
         }
     }
     
@@ -1290,7 +1311,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Drive_122_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: Disk 122 is BROKEN");
-    } 
+    }
     
     // Disk 123
     for (NSString *foo in fileContentByLine){
@@ -1309,7 +1330,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Drive_123_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: Disk 123 is BROKEN");
-    } 
+    }
     
     
     // Disk 124
@@ -1328,7 +1349,7 @@
     if ([fileContents rangeOfString:search].location != NSNotFound) {
         [RDDU4_Drive_124_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         NSLog(@"RDDU4: Disk 124 is BROKEN");
-    } 
+    }
 }
 
 //
@@ -1343,7 +1364,7 @@
     
     fileContentByLine = [fileContents componentsSeparatedByString:@"\n"];
     
-    // RDDU1 
+    // RDDU1
     // Disk 120
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU1"].location != NSNotFound) {
@@ -1390,7 +1411,7 @@
         }
     }
     
-    // RDDU2 
+    // RDDU2
     // Disk 120
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU2"].location != NSNotFound) {
@@ -1437,7 +1458,7 @@
         }
     }
     
-    // RDDU3 
+    // RDDU3
     // Disk 120
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU3"].location != NSNotFound) {
@@ -1484,7 +1505,7 @@
         }
     }
     
-    // RDDU4 
+    // RDDU4
     // Disk 120
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"tRDDU4"].location != NSNotFound) {
@@ -1608,7 +1629,7 @@
         if ([foo rangeOfString:@"GantryStatus[0] = "].location != NSNotFound) {
             if ([foo rangeOfString:@" = 0"].location != NSNotFound) {
                 [GCIFD_1_LED  setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
-                GCIFD_1_Status.stringValue = @"Status = 0"; 
+                GCIFD_1_Status.stringValue = @"Status = 0";
                 
             }else if([foo rangeOfString:@" = 1"].location !=NSNotFound){
                 [GCIFD_1_LED  setImage:[NSImage imageNamed:@"LEDYellow.png"]];
@@ -1809,21 +1830,25 @@
             [ScanPC_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         }
     }
- 
     
-    // Rack 1 RTM ok?
-    for (NSString *foo in fileContentByLine){
-        if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
-            if ([foo rangeOfString:@"0x41"].location != NSNotFound) {
-            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
-            break;
+    if (!empty){
+        // Rack 1 RTM ok?
+        for (NSString *foo in fileContentByLine){
+            if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
+                if ([foo rangeOfString:@"0x41"].location != NSNotFound) {
+                    [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Green_On.png"]];
+                    break;
+                }
+            }else {
+                [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
             }
-        }else {
-            [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         }
+        
+    }else{
+        [Rack1_Slot_RTM_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
     }
     
-  
+    
     // Rack 2 RTM ok?
     for (NSString *foo in fileContentByLine){
         if ([foo rangeOfString:@"4 devices found: "].location != NSNotFound) {
@@ -1847,7 +1872,7 @@
             [IDD_Unit_LED setImage:[NSImage imageNamed:@"LED_Red_On.png"]];
         }
     }
-
+    
 }
 
 @end

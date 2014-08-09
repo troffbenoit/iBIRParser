@@ -13,6 +13,8 @@
 @interface ReconSummaryViewController : NSWindowController{
     
     RDDdiag *rdddiag;
+    BOOL empty;
+    
     
     __weak NSComboBox *BirSelect;
     

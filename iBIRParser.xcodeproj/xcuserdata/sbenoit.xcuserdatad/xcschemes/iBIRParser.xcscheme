@@ -33,7 +33,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "90983C8E14C5A23700F51A10"
-               BuildableName = "iBIRParserTests.octest"
+               BuildableName = "iBIRParserTests.xctest"
                BlueprintName = "iBIRParserTests"
                ReferencedContainer = "container:iBIRParser.xcodeproj">
             </BuildableReference>

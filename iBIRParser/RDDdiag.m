@@ -26,7 +26,9 @@
     if ([sectionText count] != 0) {
         if(![self ParsePrepareCPP:sectionText]){
             result = FALSE;
-            NSLog(@"blah = %c", result);
+            //NSLog(@"blah = %c", result);
+            NSLog(@"blah = %s" ? @"Yes" : @"No");
+            NSLog(result ? @"Yes" : @"No");
         }else {
             result = TRUE;
             NSLog(@"blah = %c", result);

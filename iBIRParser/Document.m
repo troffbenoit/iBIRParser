@@ -181,9 +181,20 @@
 - (void)receiveProgressIndicatorStop:(NSNotification *)notification
 {
     id sender = self;
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [_parseProcessIndicator setHidden:YES];
+        [_parseProcessIndicator stopAnimation:sender];
+    });
+}
+/*
+- (void)receiveProgressIndicatorStop:(NSNotification *)notification
+{
+    id sender = self;
     [_parseProcessIndicator setHidden:YES];
     [_parseProcessIndicator stopAnimation:sender];
 }
+ */
 //
 // SAVE section data;
 - (void)saveStringToDocuments:(NSString*) stringToSave fileName:(NSString *)filename {

@@ -155,6 +155,39 @@
 //
 // update combo box
 //
+
+- (void)updateComboBoxFileList {
+    // Get the Documents directory path
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+    if (paths.count == 0) {
+        NSLog(@"❌ Error: Could not retrieve the Documents directory.");
+        return;
+    }
+
+    NSString *documentsDirectory = [paths[0] stringByAppendingPathComponent:@"iBIRParser"];
+
+    // Get the list of files in the directory
+    NSError *error = nil;
+    NSArray *content = [[NSFileManager defaultManager] contentsOfDirectoryAtPath:documentsDirectory error:&error];
+
+    if (error) {
+        NSLog(@"❌ Error reading directory %@: %@", documentsDirectory, error.localizedDescription);
+        return;
+    }
+
+    // Remove hidden system files like .DS_Store
+    NSPredicate *filter = [NSPredicate predicateWithFormat:@"SELF != '.DS_Store'"];
+    NSArray *filteredContent = [content filteredArrayUsingPredicate:filter];
+
+    NSLog(@"📂 Available Files: %@", filteredContent);
+
+    // Update UI on the main thread
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [BirSelect removeAllItems]; // Clear existing items
+        [BirSelect addItemsWithObjectValues:filteredContent];
+    });
+}
+/*
 - (void)updateComboBoxFileList
 {
     
@@ -170,6 +203,7 @@
     
     [BirSelect addItemsWithObjectValues:content];
 }
+ */
 - (void)clearSlots
 {
     // Clear blank slot's no fast recon

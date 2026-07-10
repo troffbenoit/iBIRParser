@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDESourceControlProjectFavoriteDictionaryKey</key>
+	<false/>
+	<key>IDESourceControlProjectIdentifier</key>
+	<string>75A3C69D-60C9-4DD8-8868-4E23801C478C</string>
+	<key>IDESourceControlProjectName</key>
+	<string>iBIRParser</string>
+	<key>IDESourceControlProjectOriginsDictionary</key>
+	<dict>
+		<key>D74B7D0C-AC2B-4B65-8032-3FBEF35CEF20</key>
+		<string>ssh://saturn.local/git/iBIRParser_June_2014.git</string>
+	</dict>
+	<key>IDESourceControlProjectPath</key>
+	<string>iBIRParser.xcodeproj/project.xcworkspace</string>
+	<key>IDESourceControlProjectRelativeInstallPathDictionary</key>
+	<dict>
+		<key>D74B7D0C-AC2B-4B65-8032-3FBEF35CEF20</key>
+		<string>../..</string>
+	</dict>
+	<key>IDESourceControlProjectURL</key>
+	<string>ssh://saturn.local/git/iBIRParser_June_2014.git</string>
+	<key>IDESourceControlProjectVersion</key>
+	<integer>110</integer>
+	<key>IDESourceControlProjectWCCIdentifier</key>
+	<string>D74B7D0C-AC2B-4B65-8032-3FBEF35CEF20</string>
+	<key>IDESourceControlProjectWCConfigurations</key>
+	<array>
+		<dict>
+			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
+			<string>public.vcs.git</string>
+			<key>IDESourceControlWCCIdentifierKey</key>
+			<string>D74B7D0C-AC2B-4B65-8032-3FBEF35CEF20</string>
+			<key>IDESourceControlWCCName</key>
+			<string>2014_Updates_Release_2.2</string>
+		</dict>
+	</array>
+</dict>
+</plist>

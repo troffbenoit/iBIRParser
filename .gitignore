@@ -39,3 +39,10 @@ Backup[ ]of[ ]*.pages/
 Backup[ ]of[ ]*.key/
 Backup[ ]of[ ]*.numbers/
 
+
+# Xcode user-specific files
+xcuserdata/
+*.xcuserstate
+*.xcbkptlist
+DerivedData/
+.DS_Store
